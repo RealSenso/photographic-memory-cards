@@ -322,5 +322,369 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "softmax outputs"
    ]
   ]
+ },
+ "60401": {
+  "s": "STORY 4 · STEP 1 · THE BEST CALL",
+  "b": "With the true distribution known and a 0-1 cost, call each mango by its <b>larger posterior</b>.",
+  "f": [
+   [
+    60305,
+    "losses for labels"
+   ],
+   [
+    60302,
+    "risk"
+   ]
+  ],
+  "n": [
+   [
+    60402,
+    "why nothing beats it"
+   ]
+  ]
+ },
+ "60402": {
+  "s": "STORY 4 · STEP 2 · THE FLOOR",
+  "b": "The Bayes rule pays the <b>smaller weighted density</b> at every colour, so its risk is the lowest possible.",
+  "f": [
+   [
+    60401,
+    "the rule"
+   ]
+  ],
+  "n": [
+   [
+    60403,
+    "other price lists"
+   ],
+   [
+    60805,
+    "nearest neighbour is within 2×"
+   ]
+  ]
+ },
+ "60403": {
+  "s": "STORY 4 · STEP 3 · PRICES",
+  "b": "With unequal costs, minimise the <b>conditional risk</b>, not the chance of a mistake.",
+  "f": [
+   [
+    60402,
+    "0-1 optimality"
+   ]
+  ],
+  "n": [
+   [
+    60404,
+    "two classes: a ratio test"
+   ]
+  ]
+ },
+ "60404": {
+  "s": "STORY 4 · STEP 4 · ONE NUMBER",
+  "b": "For two classes everything reduces to a <b>likelihood ratio</b> against a threshold set by priors and costs.",
+  "f": [
+   [
+    60403,
+    "conditional risk"
+   ]
+  ],
+  "n": [
+   [
+    60405,
+    "Gaussian classes"
+   ],
+   [
+    60504,
+    "Neyman–Pearson uses the same ratio"
+   ]
+  ]
+ },
+ "60405": {
+  "s": "STORY 4 · STEP 5 · SHAPES",
+  "b": "Gaussian classes give a <b>quadratic</b> boundary, <b>linear</b> when the variances match.",
+  "f": [
+   [
+    60404,
+    "the ratio"
+   ],
+   [
+    60204,
+    "Gaussian MLE"
+   ]
+  ],
+  "n": [
+   [
+    60406,
+    "how often it errs"
+   ],
+   [
+    60503,
+    "the minimax cut"
+   ]
+  ]
+ },
+ "60406": {
+  "s": "STORY 4 · STEP 6 · HOW GOOD",
+  "b": "For equal-variance Gaussians the Bayes error is <b>Φ(−|μ₁−μ₀|/2σ)</b>: only separation helps.",
+  "f": [
+   [
+    60405,
+    "the linear cut"
+   ]
+  ],
+  "n": [
+   [
+    60407,
+    "a worked tie"
+   ],
+   [
+    60505,
+    "d′ and the ROC"
+   ]
+  ]
+ },
+ "60407": {
+  "s": "STORY 4 · STEP 7 · WORKED",
+  "b": "Two uniform squares: ties make the Bayes rule <b>non-unique</b>; densities or costs break them.",
+  "f": [
+   [
+    60406,
+    "Bayes error"
+   ],
+   [
+    60403,
+    "costs"
+   ]
+  ],
+  "n": [
+   [
+    60501,
+    "when the priors are unknown"
+   ]
+  ]
+ },
+ "60501": {
+  "s": "STORY 5 · STEP 1 · THE MIX MOVES",
+  "b": "Freeze a rule and vary the prior: its risk is a <b>straight line</b>, tangent to the concave Bayes-risk curve.",
+  "f": [
+   [
+    60407,
+    "Bayes with known priors"
+   ],
+   [
+    60403,
+    "costs"
+   ]
+  ],
+  "n": [
+   [
+    60502,
+    "guard against the worst mix"
+   ]
+  ]
+ },
+ "60502": {
+  "s": "STORY 5 · STEP 2 · MINIMAX",
+  "b": "With the prior unknown, make the line <b>flat</b>: equal weighted errors, the best worst case.",
+  "f": [
+   [
+    60501,
+    "risk is linear in the prior"
+   ]
+  ],
+  "n": [
+   [
+    60503,
+    "two Gaussians, worked"
+   ]
+  ]
+ },
+ "60503": {
+  "s": "STORY 5 · STEP 3 · WORKED",
+  "b": "For two Gaussians the minimax cut is <b>a = (μ₀σ₁ + μ₁σ₀)/(σ₀ + σ₁)</b>.",
+  "f": [
+   [
+    60502,
+    "minimax condition"
+   ],
+   [
+    60405,
+    "the Bayes boundary"
+   ]
+  ],
+  "n": [
+   [
+    60504,
+    "cap one error instead"
+   ]
+  ]
+ },
+ "60504": {
+  "s": "STORY 5 · STEP 4 · A CAP",
+  "b": "Cap the false alarms at α; the <b>likelihood-ratio test</b> then misses least.",
+  "f": [
+   [
+    60404,
+    "the same ratio in Bayes"
+   ],
+   [
+    60503,
+    "minimax"
+   ]
+  ],
+  "n": [
+   [
+    60505,
+    "every threshold at once"
+   ]
+  ]
+ },
+ "60505": {
+  "s": "STORY 5 · STEP 5 · ROC",
+  "b": "Sweep the threshold to get the <b>ROC curve</b>; d′ measures separation independent of the threshold.",
+  "f": [
+   [
+    60504,
+    "one threshold"
+   ],
+   [
+    60406,
+    "Bayes error"
+   ]
+  ],
+  "n": [
+   [
+    60601,
+    "next: hidden varieties"
+   ]
+  ]
+ },
+ "60601": {
+  "s": "STORY 6 · STEP 1 · TWO HUMPS",
+  "b": "A crate of two varieties needs a <b>mixture</b> of bells; its likelihood is a log of a sum.",
+  "f": [
+   [
+    60204,
+    "one Gaussian"
+   ],
+   [
+    60205,
+    "categorical MLE"
+   ]
+  ],
+  "n": [
+   [
+    60602,
+    "the hidden variety"
+   ]
+  ]
+ },
+ "60602": {
+  "s": "STORY 6 · STEP 2 · HIDDEN",
+  "b": "Treat the variety as a <b>latent variable</b> z: p(x) sums p(z)p(x | z) over it.",
+  "f": [
+   [
+    60601,
+    "mixtures"
+   ]
+  ],
+  "n": [
+   [
+    60603,
+    "a bound you can maximise"
+   ]
+  ]
+ },
+ "60603": {
+  "s": "STORY 6 · STEP 3 · THE BOUND",
+  "b": "Jensen gives the <b>ELBO</b>; the gap is KL(q ‖ p(z | x)), zero at the posterior.",
+  "f": [
+   [
+    60602,
+    "latent variables"
+   ],
+   [
+    60202,
+    "KL ≥ 0"
+   ]
+  ],
+  "n": [
+   [
+    60604,
+    "maximise it in turns"
+   ]
+  ]
+ },
+ "60604": {
+  "s": "STORY 6 · STEP 4 · EM",
+  "b": "<b>E</b>: set q to the posterior. <b>M</b>: maximise the bound over θ. Repeat.",
+  "f": [
+   [
+    60603,
+    "the ELBO"
+   ]
+  ],
+  "n": [
+   [
+    60605,
+    "why it never gets worse"
+   ],
+   [
+    60606,
+    "for a GMM"
+   ]
+  ]
+ },
+ "60605": {
+  "s": "STORY 6 · STEP 5 · ALWAYS UP",
+  "b": "Touch, climb, stay below: the likelihood <b>never decreases</b>, though it may stop at a local maximum.",
+  "f": [
+   [
+    60604,
+    "the two steps"
+   ]
+  ],
+  "n": [
+   [
+    60606,
+    "the GMM updates"
+   ]
+  ]
+ },
+ "60606": {
+  "s": "STORY 6 · STEP 6 · GMM",
+  "b": "Responsibilities γ, then <b>weighted MLE</b> with effective counts nⱼ = Σᵢ γᵢⱼ.",
+  "f": [
+   [
+    60605,
+    "monotonicity"
+   ],
+   [
+    60204,
+    "Gaussian MLE"
+   ]
+  ],
+  "n": [
+   [
+    60607,
+    "the hard limit"
+   ]
+  ]
+ },
+ "60607": {
+  "s": "STORY 6 · STEP 7 · HARD LIMIT",
+  "b": "With σ²I and σ² → 0, responsibilities turn 0/1: <b>k-means</b>.",
+  "f": [
+   [
+    60606,
+    "soft EM"
+   ]
+  ],
+  "n": [
+   [
+    60701,
+    "next: a prior on θ"
+   ]
+  ]
  }
 });
