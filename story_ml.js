@@ -1382,5 +1382,345 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "more flexible models: kernels"
    ]
   ]
+ },
+ "51301": {
+  "s": "STORY 13 · STEP 1 · NEW FEATURES",
+  "b": "Linear rules underfit curved data: <b>expand the features</b> φ(x), but there are 2ᵈ of them.",
+  "f": [
+   [
+    "50306",
+    "XOR breaks the perceptron"
+   ],
+   [
+    "51105",
+    "high bias"
+   ]
+  ],
+  "n": [
+   [
+    "51302",
+    "w lives in the data span"
+   ]
+  ]
+ },
+ "51302": {
+  "s": "STORY 13 · STEP 2 · w = ∑ αᵢxᵢ",
+  "b": "Gradient updates are sums of inputs, so <b>w = ∑αᵢxᵢ</b> forever.",
+  "f": [
+   [
+    "51301",
+    "feature expansion"
+   ],
+   [
+    "50303",
+    "perceptron updates"
+   ]
+  ],
+  "n": [
+   [
+    "51303",
+    "only inner products remain"
+   ]
+  ]
+ },
+ "51303": {
+  "s": "STORY 13 · STEP 3 · THE TRICK",
+  "b": "Inner products in φ-space cost <b>O(d)</b>: compute K and learn α.",
+  "f": [
+   [
+    "51302",
+    "w = ∑ αᵢxᵢ"
+   ]
+  ],
+  "n": [
+   [
+    "51304",
+    "choosing k"
+   ],
+   [
+    "51305",
+    "which k are allowed"
+   ]
+  ]
+ },
+ "51304": {
+  "s": "STORY 13 · STEP 4 · LIKENESS",
+  "b": "Kernels are <b>similarities</b>: linear, polynomial, RBF.",
+  "f": [
+   [
+    "51303",
+    "kernel trick"
+   ],
+   [
+    "50202",
+    "k-NN distances"
+   ]
+  ],
+  "n": [
+   [
+    "51305",
+    "valid kernels"
+   ]
+  ]
+ },
+ "51305": {
+  "s": "STORY 13 · STEP 5 · VALID",
+  "b": "A kernel is valid iff its matrix is <b>PSD</b>; sums and products keep it so.",
+  "f": [
+   [
+    "51304",
+    "common kernels"
+   ]
+  ],
+  "n": [
+   [
+    "51306",
+    "kernel ridge"
+   ],
+   [
+    "51307",
+    "kernel SVM"
+   ]
+  ]
+ },
+ "51306": {
+  "s": "STORY 13 · STEP 6 · KERNEL RIDGE",
+  "b": "Ridge in the dual: <b>α = (K + τ²I)⁻¹y</b>.",
+  "f": [
+   [
+    "50804",
+    "primal ridge"
+   ],
+   [
+    "51303",
+    "the trick"
+   ]
+  ],
+  "n": [
+   [
+    "51307",
+    "kernel SVM"
+   ]
+  ]
+ },
+ "51307": {
+  "s": "STORY 13 · STEP 7 · KERNEL SVM",
+  "b": "The SVM dual uses only K; <b>support vectors</b> carry all the weight.",
+  "f": [
+   [
+    "50904",
+    "support vectors"
+   ],
+   [
+    "51306",
+    "kernel ridge"
+   ]
+  ],
+  "n": [
+   [
+    "51401",
+    "a different non-linear model: trees"
+   ]
+  ]
+ },
+ "51401": {
+  "s": "STORY 14 · STEP 1 · THE CHECKLIST",
+  "b": "A tree of <b>yes/no questions</b> on single features; finding the smallest is NP-hard.",
+  "f": [
+   [
+    "51307",
+    "another non-linear model"
+   ],
+   [
+    "50202",
+    "k-NN partitions space too"
+   ]
+  ],
+  "n": [
+   [
+    "51402",
+    "score a split"
+   ]
+  ]
+ },
+ "51402": {
+  "s": "STORY 14 · STEP 2 · GINI",
+  "b": "Score a split by the <b>weighted impurity</b> of its two piles.",
+  "f": [
+   [
+    "51401",
+    "trees"
+   ]
+  ],
+  "n": [
+   [
+    "51403",
+    "entropy instead"
+   ]
+  ]
+ },
+ "51403": {
+  "s": "STORY 14 · STEP 3 · ENTROPY",
+  "b": "Entropy = <b>average surprise</b>; split to gain information.",
+  "f": [
+   [
+    "51402",
+    "Gini"
+   ]
+  ],
+  "n": [
+   [
+    "51404",
+    "the full algorithm"
+   ]
+  ]
+ },
+ "51404": {
+  "s": "STORY 14 · STEP 4 · ID3",
+  "b": "Greedy recursion: <b>best split, then recurse</b>, until pure.",
+  "f": [
+   [
+    "51403",
+    "impurity"
+   ]
+  ],
+  "n": [
+   [
+    "51405",
+    "where greedy fails"
+   ]
+  ]
+ },
+ "51405": {
+  "s": "STORY 14 · STEP 5 · MYOPIA",
+  "b": "On XOR <b>no single split helps</b>, though two do.",
+  "f": [
+   [
+    "51404",
+    "ID3"
+   ],
+   [
+    "50306",
+    "XOR for the perceptron"
+   ]
+  ],
+  "n": [
+   [
+    "51406",
+    "regression trees"
+   ]
+  ]
+ },
+ "51406": {
+  "s": "STORY 14 · STEP 6 · CART",
+  "b": "Squared-loss impurity, <b>leaf means</b>: low bias, high variance.",
+  "f": [
+   [
+    "51404",
+    "ID3"
+   ],
+   [
+    "51104",
+    "bias–variance"
+   ]
+  ],
+  "n": [
+   [
+    "51501",
+    "average trees: bagging"
+   ]
+  ]
+ },
+ "51501": {
+  "s": "STORY 15 · STEP 1 · AVERAGE",
+  "b": "Averaging rules from independent baskets <b>kills the variance term</b>.",
+  "f": [
+   [
+    "51105",
+    "high variance"
+   ],
+   [
+    "51406",
+    "trees have high variance"
+   ]
+  ],
+  "n": [
+   [
+    "51502",
+    "only one basket: bootstrap"
+   ]
+  ]
+ },
+ "51502": {
+  "s": "STORY 15 · STEP 2 · BOOTSTRAP",
+  "b": "Resample the basket <b>with replacement</b>; train and average.",
+  "f": [
+   [
+    "51501",
+    "why average"
+   ]
+  ],
+  "n": [
+   [
+    "51503",
+    "who is left out"
+   ]
+  ]
+ },
+ "51503": {
+  "s": "STORY 15 · STEP 3 · 1/e",
+  "b": "Each bag misses about <b>37%</b> of the basket.",
+  "f": [
+   [
+    "51502",
+    "bootstrap"
+   ]
+  ],
+  "n": [
+   [
+    "51504",
+    "use them as a test set"
+   ]
+  ]
+ },
+ "51504": {
+  "s": "STORY 15 · STEP 4 · OOB",
+  "b": "Judge each point by the models that <b>never saw it</b>.",
+  "f": [
+   [
+    "51503",
+    "left-out fraction"
+   ],
+   [
+    "51202",
+    "cross-validation"
+   ]
+  ],
+  "n": [
+   [
+    "51505",
+    "random forests"
+   ]
+  ]
+ },
+ "51505": {
+  "s": "STORY 15 · STEP 5 · FOREST",
+  "b": "Bagged full trees with <b>√d random features per split</b>.",
+  "f": [
+   [
+    "51502",
+    "bagging"
+   ],
+   [
+    "51404",
+    "ID3"
+   ]
+  ],
+  "n": [
+   [
+    "51601",
+    "the other ensemble: boosting"
+   ]
+  ]
  }
 });
