@@ -120,7 +120,7 @@ c3 = card(TP, 3, "AMORTIZED", "The Binary Counter: Amortized Cost 2 per Incremen
     "stamp cover everything.",
     "Bounding m increments by m · log n: true but loose. The high bits flip rarely: bit j flips once every 2ʲ increments, so the total "
     "is Σ m/2ʲ < 2m.",
-    "EXAMPLE",
+    "WORKED EXAMPLE",
     stmt("Binary counter.",
          [ln("Incrementing a binary counter that ends in $k$ ones flips $k+1$ bits."),
           ln("With the number of 1-bits as the credit, every increment has amortized cost 2."),

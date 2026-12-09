@@ -842,5 +842,489 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "priority queues"
    ]
   ]
+ },
+ "70901": {
+  "s": "STORY 5 · STEP 1 · HEAP",
+  "b": "The priority queue behind Huffman, Dijkstra, Prim and heapsort; a complete tree means a plain array.",
+  "f": [
+   [
+    70502,
+    "complete trees and level numbering"
+   ],
+   [
+    70204,
+    "the FIFO queue"
+   ]
+  ],
+  "n": [
+   [
+    70902,
+    "insert and deletemin"
+   ],
+   [
+    70903,
+    "building a heap in O(n)"
+   ]
+  ]
+ },
+ "70902": {
+  "s": "STORY 5 · STEP 2 · HEAP OPS",
+  "b": "Percolation is the whole machinery of a binary heap; Dijkstra and Prim call it once per edge or vertex.",
+  "f": [
+   [
+    70901,
+    "the heap layout"
+   ]
+  ],
+  "n": [
+   [
+    70903,
+    "buildheap"
+   ],
+   [
+    71305,
+    "heapsort"
+   ]
+  ]
+ },
+ "70903": {
+  "s": "STORY 5 · STEP 3 · BUILDHEAP",
+  "b": "Bottom-up construction is linear; heapsort is buildheap plus n deletemins.",
+  "f": [
+   [
+    70902,
+    "percolate down"
+   ]
+  ],
+  "n": [
+   [
+    70904,
+    "binomial trees"
+   ],
+   [
+    71305,
+    "heapsort"
+   ]
+  ]
+ },
+ "70904": {
+  "s": "STORY 5 · STEP 4 · BINOMIAL TREE",
+  "b": "Binomial trees are the building blocks of a priority queue that merges fast.",
+  "f": [
+   [
+    70903,
+    "binary heaps"
+   ]
+  ],
+  "n": [
+   [
+    70905,
+    "binomial queues"
+   ]
+  ]
+ },
+ "70905": {
+  "s": "STORY 5 · STEP 5 · BINOMIAL QUEUE",
+  "b": "Fast merge is what binary heaps lack; binomial queues get it from binary arithmetic.",
+  "f": [
+   [
+    70904,
+    "binomial trees"
+   ],
+   [
+    70703,
+    "the binary counter"
+   ]
+  ],
+  "n": [
+   [
+    70906,
+    "lazy queues and Fibonacci heaps"
+   ]
+  ]
+ },
+ "70906": {
+  "s": "STORY 5 · STEP 6 · LAZY QUEUES",
+  "b": "Lazy merging plus amortization gives the fastest priority queues, which speed up the graph algorithms ahead.",
+  "f": [
+   [
+    70905,
+    "binomial queues"
+   ],
+   [
+    70702,
+    "the credit method"
+   ]
+  ],
+  "n": [
+   [
+    71002,
+    "Dijkstra's algorithm"
+   ]
+  ]
+ },
+ "71001": {
+  "s": "STORY 6 · STEP 1 · DIGRAPHS",
+  "b": "Graphs model the library network; how they are stored decides the running time of every algorithm in this arc.",
+  "f": [
+   [
+    70202,
+    "linked lists"
+   ]
+  ],
+  "n": [
+   [
+    71002,
+    "shortest routes from the central branch"
+   ],
+   [
+    71101,
+    "searching a graph"
+   ]
+  ]
+ },
+ "71002": {
+  "s": "STORY 6 · STEP 2 · DIJKSTRA",
+  "b": "The arc's central algorithm: a greedy choice made safe by non-negative weights.",
+  "f": [
+   [
+    71001,
+    "the route map"
+   ],
+   [
+    70901,
+    "the priority queue"
+   ]
+  ],
+  "n": [
+   [
+    71003,
+    "why it is correct"
+   ],
+   [
+    71004,
+    "running time and negative weights"
+   ]
+  ]
+ },
+ "71003": {
+  "s": "STORY 6 · STEP 3 · PROOF",
+  "b": "The greedy invariant is the proof; its one assumption, non-negative weights, is the classic exam trap.",
+  "f": [
+   [
+    71002,
+    "the algorithm"
+   ]
+  ],
+  "n": [
+   [
+    71004,
+    "cost and negative weights"
+   ]
+  ]
+ },
+ "71004": {
+  "s": "STORY 6 · STEP 4 · COST",
+  "b": "The choice of priority queue sets Dijkstra's cost; negative weights need a different algorithm.",
+  "f": [
+   [
+    71003,
+    "the proof"
+   ],
+   [
+    70906,
+    "Fibonacci heaps"
+   ]
+  ],
+  "n": [
+   [
+    71005,
+    "shortest paths in DAGs"
+   ]
+  ]
+ },
+ "71005": {
+  "s": "STORY 6 · STEP 5 · DAG / DP",
+  "b": "Dynamic programming on a DAG: the same principle of optimality drives Floyd's algorithm next.",
+  "f": [
+   [
+    71004,
+    "Dijkstra's limits"
+   ]
+  ],
+  "n": [
+   [
+    71006,
+    "all pairs: Floyd"
+   ],
+   [
+    71104,
+    "topological order"
+   ]
+  ]
+ },
+ "71006": {
+  "s": "STORY 6 · STEP 6 · FLOYD",
+  "b": "Dynamic programming over allowed stopovers; replacing min/+ by or/and gives Warshall's algorithm.",
+  "f": [
+   [
+    71005,
+    "the principle of optimality"
+   ]
+  ],
+  "n": [
+   [
+    71007,
+    "Warshall's transitive closure"
+   ]
+  ]
+ },
+ "71007": {
+  "s": "STORY 6 · STEP 7 · WARSHALL",
+  "b": "Reachability closes the shortest-path arc; graph search answers the same question for one source in O(n + e).",
+  "f": [
+   [
+    71006,
+    "Floyd"
+   ]
+  ],
+  "n": [
+   [
+    71101,
+    "depth-first search"
+   ]
+  ]
+ },
+ "71101": {
+  "s": "STORY 6 · STEP 8 · DFS",
+  "b": "DFS is the engine of this topic: cycles, topological order and strong components all read off its arcs.",
+  "f": [
+   [
+    70203,
+    "the stack behind recursion"
+   ],
+   [
+    70503,
+    "preorder numbering"
+   ],
+   [
+    71007,
+    "reachability"
+   ]
+  ],
+  "n": [
+   [
+    71102,
+    "cycle test: back arcs"
+   ],
+   [
+    71103,
+    "breadth-first search"
+   ]
+  ]
+ },
+ "71102": {
+  "s": "STORY 6 · STEP 9 · DAG TEST",
+  "b": "Acyclic digraphs are where topological sort and the DAG recurrence of Topic 10 work.",
+  "f": [
+   [
+    71101,
+    "arc classification"
+   ]
+  ],
+  "n": [
+   [
+    71104,
+    "topological sort"
+   ]
+  ]
+ },
+ "71103": {
+  "s": "STORY 6 · STEP 10 · BFS",
+  "b": "BFS is DFS with a queue instead of a stack; it gives shortest paths when every arc costs 1.",
+  "f": [
+   [
+    70204,
+    "the queue"
+   ],
+   [
+    71101,
+    "DFS"
+   ]
+  ],
+  "n": [
+   [
+    71104,
+    "topological sort"
+   ]
+  ]
+ },
+ "71104": {
+  "s": "STORY 6 · STEP 11 · TOPOSORT",
+  "b": "Topological order is the processing order for DAG dynamic programming, and the first pass of Kosaraju.",
+  "f": [
+   [
+    71102,
+    "acyclicity"
+   ],
+   [
+    71005,
+    "the DAG recurrence"
+   ]
+  ],
+  "n": [
+   [
+    71105,
+    "strong components"
+   ]
+  ]
+ },
+ "71105": {
+  "s": "STORY 6 · STEP 12 · SCC",
+  "b": "Strong components shrink any digraph to a DAG of components, joining this topic's two halves.",
+  "f": [
+   [
+    71104,
+    "finishing order"
+   ]
+  ],
+  "n": [
+   [
+    71106,
+    "why Kosaraju works"
+   ]
+  ]
+ },
+ "71106": {
+  "s": "STORY 6 · STEP 13 · SCC PROOF",
+  "b": "Finishing times order components like a topological sort; the next topic turns to undirected graphs.",
+  "f": [
+   [
+    71105,
+    "Kosaraju's algorithm"
+   ]
+  ],
+  "n": [
+   [
+    71201,
+    "undirected graphs"
+   ]
+  ]
+ },
+ "71201": {
+  "s": "STORY 6 · STEP 14 · UNDIRECTED",
+  "b": "Spanning trees are where the greedy algorithms of this topic live.",
+  "f": [
+   [
+    71101,
+    "directed DFS"
+   ],
+   [
+    70501,
+    "rooted trees"
+   ]
+  ],
+  "n": [
+   [
+    71202,
+    "the MST property"
+   ]
+  ]
+ },
+ "71202": {
+  "s": "STORY 6 · STEP 15 · MST",
+  "b": "One exchange lemma justifies both greedy MST algorithms.",
+  "f": [
+   [
+    71201,
+    "free trees"
+   ],
+   [
+    70505,
+    "Huffman's greedy proof"
+   ]
+  ],
+  "n": [
+   [
+    71203,
+    "Prim"
+   ],
+   [
+    71204,
+    "Kruskal"
+   ]
+  ]
+ },
+ "71203": {
+  "s": "STORY 6 · STEP 16 · PRIM",
+  "b": "Prim grows one tree; its structure is Dijkstra's with edge costs instead of path lengths.",
+  "f": [
+   [
+    71202,
+    "the MST property"
+   ],
+   [
+    71002,
+    "Dijkstra"
+   ]
+  ],
+  "n": [
+   [
+    71204,
+    "Kruskal"
+   ]
+  ]
+ },
+ "71204": {
+  "s": "STORY 6 · STEP 17 · KRUSKAL",
+  "b": "Kruskal needs a fast test for “same component?”, which is the union-find structure on the next card.",
+  "f": [
+   [
+    71203,
+    "Prim"
+   ],
+   [
+    70505,
+    "greedy by increasing weight"
+   ]
+  ],
+  "n": [
+   [
+    71205,
+    "union-find"
+   ]
+  ]
+ },
+ "71205": {
+  "s": "STORY 6 · STEP 18 · UNION-FIND",
+  "b": "A small data structure that makes Kruskal fast; it closes the spanning-tree story.",
+  "f": [
+   [
+    71204,
+    "Kruskal"
+   ]
+  ],
+  "n": [
+   [
+    71206,
+    "the van's tour: TSP"
+   ]
+  ]
+ },
+ "71206": {
+  "s": "STORY 6 · STEP 19 · TSP",
+  "b": "The tour problem has no known efficient algorithm; Topic 16 explains why it is NP-complete.",
+  "f": [
+   [
+    71204,
+    "greedy edge selection"
+   ]
+  ],
+  "n": [
+   [
+    71601,
+    "tractable and intractable problems"
+   ]
+  ]
  }
 });
