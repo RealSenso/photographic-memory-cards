@@ -1078,5 +1078,309 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "choosing C by validation"
    ]
   ]
+ },
+ "51001": {
+  "s": "STORY 10 · STEP 1 · THE TEMPLATE",
+  "b": "SVM and regularized LR share a pattern: <b>loss + λ · regularizer</b>. This is ERM.",
+  "f": [
+   [
+    "50906",
+    "SVM as hinge + ℓ2"
+   ],
+   [
+    "50407",
+    "the log prior as regularizer"
+   ]
+  ],
+  "n": [
+   [
+    "51002",
+    "classification losses"
+   ],
+   [
+    "51004",
+    "regularizers"
+   ]
+  ]
+ },
+ "51002": {
+  "s": "STORY 10 · STEP 2 · CLASSIFICATION LOSSES",
+  "b": "Hinge, log and exponential losses are <b>convex stand-ins</b> for the 0/1 loss.",
+  "f": [
+   [
+    "51001",
+    "ERM"
+   ],
+   [
+    "50302",
+    "the margin y w⊤x"
+   ]
+  ],
+  "n": [
+   [
+    "51003",
+    "regression losses"
+   ],
+   [
+    "51604",
+    "exponential loss in AdaBoost"
+   ]
+  ]
+ },
+ "51003": {
+  "s": "STORY 10 · STEP 3 · REGRESSION LOSSES",
+  "b": "Squared, absolute, Huber, log-cosh: <b>mean vs median, smooth vs robust</b>.",
+  "f": [
+   [
+    "51002",
+    "classification losses"
+   ],
+   [
+    "50103",
+    "losses in lecture 1"
+   ]
+  ],
+  "n": [
+   [
+    "51004",
+    "the other half: regularizers"
+   ]
+  ]
+ },
+ "51004": {
+  "s": "STORY 10 · STEP 4 · REGULARIZERS",
+  "b": "ℓ2 shrinks every weight, <b>ℓ1 sets some to zero</b>.",
+  "f": [
+   [
+    "51001",
+    "ERM"
+   ]
+  ],
+  "n": [
+   [
+    "51005",
+    "why: the constrained picture"
+   ]
+  ]
+ },
+ "51005": {
+  "s": "STORY 10 · STEP 5 · BUDGET",
+  "b": "A penalty λ is the same as a <b>budget B</b> on the regularizer.",
+  "f": [
+   [
+    "51004",
+    "regularizers"
+   ]
+  ],
+  "n": [
+   [
+    "51006",
+    "the famous special cases"
+   ]
+  ]
+ },
+ "51006": {
+  "s": "STORY 10 · STEP 6 · THE FAMILY",
+  "b": "OLS, ridge, lasso, elastic net, LR and SVM are <b>one template</b>.",
+  "f": [
+   [
+    "51005",
+    "penalty ⇔ constraint"
+   ],
+   [
+    "50805",
+    "OLS and ridge"
+   ]
+  ],
+  "n": [
+   [
+    "51101",
+    "why regularize: bias and variance"
+   ]
+  ]
+ },
+ "51101": {
+  "s": "STORY 11 · STEP 1 · MANY BASKETS",
+  "b": "Treat the learned rule as random: average over <b>labels</b> (ȳ) and over <b>baskets</b> (h̄).",
+  "f": [
+   [
+    "51006",
+    "why regularize"
+   ],
+   [
+    "50105",
+    "expected test error"
+   ]
+  ],
+  "n": [
+   [
+    "51102",
+    "split the error"
+   ]
+  ]
+ },
+ "51102": {
+  "s": "STORY 11 · STEP 2 · THREE PARTS",
+  "b": "Expected test error = <b>variance + bias² + noise</b>.",
+  "f": [
+   [
+    "51101",
+    "ȳ and h̄"
+   ]
+  ],
+  "n": [
+   [
+    "51103",
+    "the proof"
+   ],
+   [
+    "51104",
+    "the tradeoff"
+   ]
+  ]
+ },
+ "51103": {
+  "s": "STORY 11 · STEP 3 · THE PROOF",
+  "b": "Add and subtract h̄ then ȳ: <b>both cross terms vanish</b>.",
+  "f": [
+   [
+    "51102",
+    "the decomposition"
+   ]
+  ],
+  "n": [
+   [
+    "51104",
+    "what it means for model choice"
+   ]
+  ]
+ },
+ "51104": {
+  "s": "STORY 11 · STEP 4 · SWEET SPOT",
+  "b": "More complexity lowers bias and raises variance: aim for the <b>bottom of the U</b>.",
+  "f": [
+   [
+    "51102",
+    "decomposition"
+   ]
+  ],
+  "n": [
+   [
+    "51105",
+    "diagnose which side you are on"
+   ],
+   [
+    "51201",
+    "find the sweet spot"
+   ]
+  ]
+ },
+ "51105": {
+  "s": "STORY 11 · STEP 5 · DIAGNOSIS",
+  "b": "A big train–test gap means <b>variance</b>; high training error means <b>bias</b>.",
+  "f": [
+   [
+    "51104",
+    "the tradeoff"
+   ]
+  ],
+  "n": [
+   [
+    "51501",
+    "bagging cuts variance"
+   ],
+   [
+    "51601",
+    "boosting cuts bias"
+   ]
+  ]
+ },
+ "51201": {
+  "s": "STORY 12 · STEP 1 · CHOOSE λ",
+  "b": "The <b>hyperparameters</b> (λ, C, k, depth) are not learned; pick them on held-out mangoes.",
+  "f": [
+   [
+    "51104",
+    "the sweet spot"
+   ],
+   [
+    "50104",
+    "the validation split"
+   ]
+  ],
+  "n": [
+   [
+    "51202",
+    "use every mango for validation"
+   ]
+  ]
+ },
+ "51202": {
+  "s": "STORY 12 · STEP 2 · TAKE TURNS",
+  "b": "<b>K-fold CV</b> holds out each fold once and averages; K = n is LOOCV.",
+  "f": [
+   [
+    "51201",
+    "validation"
+   ]
+  ],
+  "n": [
+   [
+    "51203",
+    "which values to try"
+   ]
+  ]
+ },
+ "51203": {
+  "s": "STORY 12 · STEP 3 · ZOOM IN",
+  "b": "Search λ over <b>orders of magnitude</b>, then refine.",
+  "f": [
+   [
+    "51202",
+    "scoring a value"
+   ]
+  ],
+  "n": [
+   [
+    "51204",
+    "several hyperparameters at once"
+   ]
+  ]
+ },
+ "51204": {
+  "s": "STORY 12 · STEP 4 · GRID OR RANDOM",
+  "b": "With several knobs, <b>random search</b> covers each one better than a grid.",
+  "f": [
+   [
+    "51203",
+    "one knob"
+   ]
+  ],
+  "n": [
+   [
+    "51205",
+    "stopping as a knob"
+   ]
+  ]
+ },
+ "51205": {
+  "s": "STORY 12 · STEP 5 · STOP EARLY",
+  "b": "The number of gradient steps is a hyperparameter too: <b>early stopping</b> regularizes.",
+  "f": [
+   [
+    "51204",
+    "search"
+   ],
+   [
+    "50703",
+    "gradient steps"
+   ]
+  ],
+  "n": [
+   [
+    "51301",
+    "more flexible models: kernels"
+   ]
+  ]
  }
 });
