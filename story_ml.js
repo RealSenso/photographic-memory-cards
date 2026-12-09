@@ -1722,5 +1722,245 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "the other ensemble: boosting"
    ]
   ]
+ },
+ "51601": {
+  "s": "STORY 16 · STEP 1 · WEAK TO STRONG",
+  "b": "Add up <b>weak rules</b>, each fixing the last: boosting reduces bias.",
+  "f": [
+   [
+    "51105",
+    "high bias"
+   ],
+   [
+    "51505",
+    "bagging, for variance"
+   ]
+  ],
+  "n": [
+   [
+    "51602",
+    "the gradient view"
+   ]
+  ]
+ },
+ "51602": {
+  "s": "STORY 16 · STEP 2 · FUNCTIONAL GD",
+  "b": "Boosting is <b>gradient descent where each step is a function</b>.",
+  "f": [
+   [
+    "51601",
+    "boosting"
+   ],
+   [
+    "50702",
+    "gradient descent"
+   ]
+  ],
+  "n": [
+   [
+    "51603",
+    "squared loss: GBRT"
+   ],
+   [
+    "51604",
+    "exponential loss: AdaBoost"
+   ]
+  ]
+ },
+ "51603": {
+  "s": "STORY 16 · STEP 3 · GBRT",
+  "b": "Squared loss: fit each tree to the <b>residuals</b>.",
+  "f": [
+   [
+    "51602",
+    "functional GD"
+   ],
+   [
+    "51406",
+    "regression trees"
+   ]
+  ],
+  "n": [
+   [
+    "51604",
+    "AdaBoost"
+   ]
+  ]
+ },
+ "51604": {
+  "s": "STORY 16 · STEP 4 · ADABOOST",
+  "b": "Exponential loss ⇒ <b>re-weight</b> the hard points, minimise weighted error.",
+  "f": [
+   [
+    "51602",
+    "functional GD"
+   ],
+   [
+    "51002",
+    "exponential loss"
+   ]
+  ],
+  "n": [
+   [
+    "51605",
+    "step size and update"
+   ]
+  ]
+ },
+ "51605": {
+  "s": "STORY 16 · STEP 5 · VOTE AND UPDATE",
+  "b": "<b>α = ½ ln((1 − ε)/ε)</b>, then re-weight and normalise.",
+  "f": [
+   [
+    "51604",
+    "weighted error"
+   ]
+  ],
+  "n": [
+   [
+    "51606",
+    "how fast training error falls"
+   ]
+  ]
+ },
+ "51606": {
+  "s": "STORY 16 · STEP 6 · BOUND",
+  "b": "Training error hits <b>zero after O(log n)</b> rounds.",
+  "f": [
+   [
+    "51605",
+    "update"
+   ]
+  ],
+  "n": [
+   [
+    "51701",
+    "learning the features: neural nets"
+   ]
+  ]
+ },
+ "51701": {
+  "s": "STORY 17 · STEP 1 · LEARN THE FEATURES",
+  "b": "Instead of a fixed φ, <b>learn φ(x) = σ(Wx)</b>: a neural network.",
+  "f": [
+   [
+    "51606",
+    "boosting"
+   ],
+   [
+    "51301",
+    "fixed feature maps"
+   ]
+  ],
+  "n": [
+   [
+    "51702",
+    "how to train it"
+   ]
+  ]
+ },
+ "51702": {
+  "s": "STORY 17 · STEP 2 · BACKPROP",
+  "b": "The chain rule, organised: <b>δ flows backwards</b>; SGD on mini-batches.",
+  "f": [
+   [
+    "51701",
+    "MLP"
+   ],
+   [
+    "50702",
+    "gradient descent"
+   ]
+  ],
+  "n": [
+   [
+    "51703",
+    "networks for images"
+   ]
+  ]
+ },
+ "51703": {
+  "s": "STORY 17 · STEP 3 · CONVOLUTION",
+  "b": "One small filter, <b>shared across positions</b>.",
+  "f": [
+   [
+    "51702",
+    "backprop"
+   ]
+  ],
+  "n": [
+   [
+    "51704",
+    "pooling, norms, skips"
+   ]
+  ]
+ },
+ "51704": {
+  "s": "STORY 17 · STEP 4 · DEEP BLOCKS",
+  "b": "Pooling, batch norm and <b>x + f(x)</b> make depth trainable.",
+  "f": [
+   [
+    "51703",
+    "CNNs"
+   ]
+  ],
+  "n": [
+   [
+    "51705",
+    "sequences: transformers"
+   ]
+  ]
+ },
+ "51705": {
+  "s": "STORY 17 · STEP 5 · TOKENS",
+  "b": "Tokens become vectors <b>e + p</b>; order only via p.",
+  "f": [
+   [
+    "51704",
+    "residual blocks"
+   ]
+  ],
+  "n": [
+   [
+    "51706",
+    "self-attention"
+   ]
+  ]
+ },
+ "51706": {
+  "s": "STORY 17 · STEP 6 · ATTENTION",
+  "b": "Each token <b>mixes in the relevant ones</b>: softmax(qᵀk/√d).",
+  "f": [
+   [
+    "51705",
+    "tokens"
+   ]
+  ],
+  "n": [
+   [
+    "51707",
+    "layers and LLMs"
+   ]
+  ]
+ },
+ "51707": {
+  "s": "STORY 17 · STEP 7 · LLMs",
+  "b": "Stack layers, <b>predict the next token</b>, sample with top-p.",
+  "f": [
+   [
+    "51706",
+    "attention"
+   ],
+   [
+    "50601",
+    "softmax / logistic outputs"
+   ]
+  ],
+  "n": [
+   [
+    "50101",
+    "back to the start: setup"
+   ]
+  ]
  }
 });
