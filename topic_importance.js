@@ -533,6 +533,108 @@ window.TOPIC_IMPORTANCE = {
       pyqWeight: "High",
       reason: "Infinitesimal generator Q (Q 1 = 0), Kolmogorov Backward/Forward ODEs, stationary π^T Q = 0^T, birth-death queues."
     }
+  },
+  // ==========================================
+  // DSA (Data Structures & Algorithms, IISc CSA notes) - 16 Topics
+  // No PYQs yet: tiers are by centrality to the course (correctness proofs and running-time bounds).
+  // ==========================================
+  "DSA": {
+    "01_Complexity_Asymptotic_Notation_and_Recurrences": {
+      tier: "red",
+      label: "Core",
+      pyqWeight: "High",
+      reason: "No PYQs yet; tiered by centrality. Every answer states a bound in O/Ω/Θ; recurrences and the master theorem are needed for every divide-and-conquer proof."
+    },
+    "02_Lists_Stacks_and_Queues": {
+      tier: "yellow",
+      label: "Foundational",
+      pyqWeight: "Low",
+      reason: "No PYQs yet; tiered by centrality. Array vs linked costs, stack and circular-queue mechanics; short questions (stack-realizable permutations)."
+    },
+    "03_Dictionaries_and_Hashing": {
+      tier: "red",
+      label: "Core",
+      pyqWeight: "High",
+      reason: "No PYQs yet; tiered by centrality. Chaining Θ(1+α), open addressing 1/(1−α), universal hashing; standard derivations."
+    },
+    "04_Skip_Lists": {
+      tier: "yellow",
+      label: "Foundational",
+      pyqWeight: "Low",
+      reason: "No PYQs yet; tiered by centrality. Skip list structure and the expected O(log n) search argument; one derivation."
+    },
+    "05_Trees_Traversals_and_Huffman_Codes": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "No PYQs yet; tiered by centrality. Tree definitions, traversal reconstruction, Huffman's greedy code and its optimality."
+    },
+    "06_Binary_Search_Trees": {
+      tier: "red",
+      label: "Core",
+      pyqWeight: "High",
+      reason: "No PYQs yet; tiered by centrality. BST property, search/insert/delete cases, the average O(log n) path-length recurrence."
+    },
+    "07_Splay_Trees_and_Amortized_Analysis": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "No PYQs yet; tiered by centrality. Credit/potential method, binary counter, splay amortized 3 log n + 1 bound."
+    },
+    "08_Balanced_Trees_AVL_Red_Black_2_3_and_B_Trees": {
+      tier: "red",
+      label: "Core",
+      pyqWeight: "High",
+      reason: "No PYQs yet; tiered by centrality. AVL height 1.44 log n, rotations, red-black height ≤ 2 log(n+1), 2-3 and B-tree height and splits."
+    },
+    "09_Priority_Queues_Binary_Heaps_and_Binomial_Queues": {
+      tier: "red",
+      label: "Core",
+      pyqWeight: "High",
+      reason: "No PYQs yet; tiered by centrality. Heap order, percolate up/down, O(n) build-heap proof, binomial queues as binary addition."
+    },
+    "10_Shortest_Paths_Dijkstra_Floyd_and_Warshall": {
+      tier: "red",
+      label: "Core",
+      pyqWeight: "High",
+      reason: "No PYQs yet; tiered by centrality. Dijkstra and its correctness proof (non-negative weights), DAG DP, Floyd O(n³), Warshall."
+    },
+    "11_Graph_Search_DFS_BFS_DAGs_and_Strong_Components": {
+      tier: "red",
+      label: "Core",
+      pyqWeight: "High",
+      reason: "No PYQs yet; tiered by centrality. DFS arc types, acyclicity iff no back arc, topological sort, Kosaraju's strong components."
+    },
+    "12_Undirected_Graphs_MST_Union_Find_and_TSP": {
+      tier: "red",
+      label: "Core",
+      pyqWeight: "High",
+      reason: "No PYQs yet; tiered by centrality. MST lemma (cut property), Prim and Kruskal proofs, union-find, TSP heuristics and branch and bound."
+    },
+    "13_Elementary_Sorting_Shellsort_and_Heapsort": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "No PYQs yet; tiered by centrality. Bubble, insertion, selection costs; Shellsort h-sorted property; heapsort O(n log n)."
+    },
+    "14_Quicksort_and_Mergesort": {
+      tier: "red",
+      label: "Core",
+      pyqWeight: "High",
+      reason: "No PYQs yet; tiered by centrality. Quicksort partition, worst case Θ(n²), average O(n log n) proof; mergesort and external merging."
+    },
+    "15_Selection_Sorting_Lower_Bound_and_Radix_Sort": {
+      tier: "red",
+      label: "Core",
+      pyqWeight: "High",
+      reason: "No PYQs yet; tiered by centrality. Ω(n log n) decision-tree lower bound (worst and average), linear-time selection, radix sort."
+    },
+    "16_NP_Completeness": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "No PYQs yet; tiered by centrality. P, NP, reductions, NP-hard vs NP-complete, decision versions of TSP, knapsack, SAT."
+    }
   }
 };
 
