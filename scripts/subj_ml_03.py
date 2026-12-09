@@ -8,13 +8,13 @@ SW = [(60, 40, True), (90, 34, True), (130, 30, True), (100, 52, True), (150, 46
 SO = [(56, 84, False), (86, 98, False), (130, 92, False), (170, 100, False), (176, 76, False)]
 
 def d1():
-    return (plane() + mangoes(SW + SO) + L(30, 84, 220, 52, 1) + arrow(130, 69, 136, 50, 1)
+    return (plane() + mangoes(SW + SO) + L(30, 84, 220, 52, 1) + arrow(130, 67.2, 126.8, 50, 1)
             + N(140, 56, "w", 7, "start") + N(212, 46, "wᵀx + b = 0", 6.5, "end")
             + N(36, 30, "h(x) = sign(wᵀx + b)", 6.8, "start")
             + N(120, 136, "absorb b: x → [x; 1], w → [w; b], then wᵀx", 6.5))
 
 def d2():
-    return (plane() + mangoes(SW + SO) + L(30, 84, 220, 52, 1) + arrow(130, 69, 136, 50, 1)
+    return (plane() + mangoes(SW + SO) + L(30, 84, 220, 52, 1) + arrow(130, 67.2, 126.8, 50, 1)
             + N(214, 34, "yᵢ wᵀxᵢ > 0: correct side", 6.5, "end") + N(214, 112, "yᵢ wᵀxᵢ ≤ 0: mistake", 6.5, "end")
             + mango(160, 82, True) + circ(160, 82, 9, "none", 0.7, "2 2") + N(150, 70, "sweet, wrong side", 6, "end"))
 

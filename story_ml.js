@@ -734,5 +734,349 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "how to minimise a loss"
    ]
   ]
+ },
+ "50701": {
+  "s": "STORY 7 · STEP 1 · LOCAL PICTURE",
+  "b": "Logistic regression has no closed form, so we <b>approximate the loss locally</b> by its Taylor expansion.",
+  "f": [
+   [
+    "50602",
+    "no closed form"
+   ]
+  ],
+  "n": [
+   [
+    "50702",
+    "first order: gradient descent"
+   ],
+   [
+    "50705",
+    "second order: Newton"
+   ]
+  ]
+ },
+ "50702": {
+  "s": "STORY 7 · STEP 2 · DOWNHILL",
+  "b": "Step along <b>−αg</b>: for small α the loss always drops.",
+  "f": [
+   [
+    "50701",
+    "first-order model"
+   ],
+   [
+    "50604",
+    "the log-loss gradient"
+   ]
+  ],
+  "n": [
+   [
+    "50703",
+    "how big a step"
+   ],
+   [
+    "51602",
+    "descent in function space"
+   ]
+  ]
+ },
+ "50703": {
+  "s": "STORY 7 · STEP 3 · STEP SIZE",
+  "b": "Too small crawls, too large diverges; <b>αₜ = c/t</b> is safe.",
+  "f": [
+   [
+    "50702",
+    "gradient descent"
+   ]
+  ],
+  "n": [
+   [
+    "50704",
+    "a step size per feature"
+   ],
+   [
+    "51204",
+    "early stopping"
+   ]
+  ]
+ },
+ "50704": {
+  "s": "STORY 7 · STEP 4 · PER FEATURE",
+  "b": "<b>Adagrad</b> divides each feature's step by its gradient history.",
+  "f": [
+   [
+    "50703",
+    "one global α"
+   ]
+  ],
+  "n": [
+   [
+    "50705",
+    "using curvature instead"
+   ]
+  ]
+ },
+ "50705": {
+  "s": "STORY 7 · STEP 5 · USE THE BEND",
+  "b": "<b>Newton</b> jumps to the minimum of the local parabola: fast but can diverge.",
+  "f": [
+   [
+    "50701",
+    "second-order model"
+   ],
+   [
+    "50704",
+    "adaptive steps"
+   ]
+  ],
+  "n": [
+   [
+    "50803",
+    "a closed form for least squares"
+   ]
+  ]
+ },
+ "50801": {
+  "s": "STORY 8 · STEP 1 · A NOISY LINE",
+  "b": "For °Brix we need <b>regression</b>: a line plus Gaussian scatter.",
+  "f": [
+   [
+    "50102",
+    "regression labels"
+   ],
+   [
+    "50705",
+    "optimisation tools"
+   ]
+  ],
+  "n": [
+   [
+    "50802",
+    "fit it by MLE"
+   ]
+  ]
+ },
+ "50802": {
+  "s": "STORY 8 · STEP 2 · LEAST SQUARES",
+  "b": "Gaussian noise turns the MLE into <b>least squares</b>.",
+  "f": [
+   [
+    "50801",
+    "the model"
+   ],
+   [
+    "50402",
+    "MLE"
+   ]
+  ],
+  "n": [
+   [
+    "50803",
+    "solve it in closed form"
+   ],
+   [
+    "51003",
+    "regression losses"
+   ]
+  ]
+ },
+ "50803": {
+  "s": "STORY 8 · STEP 3 · CLOSED FORM",
+  "b": "The squared loss is a bowl: its bottom is <b>$(XX^\\top)^{-1}X\\mathbf y^\\top$</b>.",
+  "f": [
+   [
+    "50802",
+    "OLS"
+   ],
+   [
+    "50705",
+    "Newton's step"
+   ]
+  ],
+  "n": [
+   [
+    "50804",
+    "add a prior"
+   ]
+  ]
+ },
+ "50804": {
+  "s": "STORY 8 · STEP 4 · RIDGE",
+  "b": "A Gaussian prior on $\\mathbf w$ adds <b>λ‖w‖²</b>: ridge regression.",
+  "f": [
+   [
+    "50803",
+    "OLS"
+   ],
+   [
+    "50603",
+    "the same prior for LR"
+   ]
+  ],
+  "n": [
+   [
+    "50805",
+    "side by side"
+   ],
+   [
+    "51306",
+    "kernel ridge"
+   ]
+  ]
+ },
+ "50805": {
+  "s": "STORY 8 · STEP 5 · SIDE BY SIDE",
+  "b": "OLS is the MLE, ridge the MAP; <b>λI keeps the system solvable</b>.",
+  "f": [
+   [
+    "50804",
+    "ridge"
+   ]
+  ],
+  "n": [
+   [
+    "50901",
+    "back to classification: SVM"
+   ],
+   [
+    "51001",
+    "loss + regularizer in general"
+   ]
+  ]
+ },
+ "50901": {
+  "s": "STORY 9 · STEP 1 · HOW FAR",
+  "b": "Back to classification: the <b>distance to the boundary</b> is the score divided by ‖w‖.",
+  "f": [
+   [
+    "50805",
+    "regression done"
+   ],
+   [
+    "50207",
+    "points near hyperplanes"
+   ]
+  ],
+  "n": [
+   [
+    "50902",
+    "the closest mango sets the margin"
+   ]
+  ]
+ },
+ "50902": {
+  "s": "STORY 9 · STEP 2 · WIDEST GAP",
+  "b": "Of all separating lines, the SVM takes the one with the <b>largest margin</b>.",
+  "f": [
+   [
+    "50901",
+    "distance"
+   ],
+   [
+    "50304",
+    "the Perceptron's margin"
+   ]
+  ],
+  "n": [
+   [
+    "50903",
+    "as a quadratic program"
+   ]
+  ]
+ },
+ "50903": {
+  "s": "STORY 9 · STEP 3 · THE QP",
+  "b": "Fixing the scale turns it into <b>min wᵀw s.t. yᵢ(wᵀxᵢ + b) ≥ 1</b>.",
+  "f": [
+   [
+    "50902",
+    "max margin"
+   ]
+  ],
+  "n": [
+   [
+    "50904",
+    "who is tight"
+   ],
+   [
+    "50905",
+    "when no line exists"
+   ]
+  ]
+ },
+ "50904": {
+  "s": "STORY 9 · STEP 4 · SUPPORT VECTORS",
+  "b": "Only the <b>mangoes on the margin</b> decide the boundary.",
+  "f": [
+   [
+    "50903",
+    "the hard-margin SVM"
+   ]
+  ],
+  "n": [
+   [
+    "51307",
+    "support vectors in the dual"
+   ]
+  ]
+ },
+ "50905": {
+  "s": "STORY 9 · STEP 5 · SLACK",
+  "b": "Allow exceptions with <b>slack ξᵢ</b>, priced by C.",
+  "f": [
+   [
+    "50903",
+    "hard margin"
+   ]
+  ],
+  "n": [
+   [
+    "50906",
+    "slack as hinge loss"
+   ],
+   [
+    "50907",
+    "the effect of C"
+   ]
+  ]
+ },
+ "50906": {
+  "s": "STORY 9 · STEP 6 · HINGE",
+  "b": "The slack is a <b>hinge loss</b>: SVM = ℓ2 regularizer + hinge, like regularized LR.",
+  "f": [
+   [
+    "50905",
+    "slack"
+   ],
+   [
+    "50603",
+    "MAP logistic regression"
+   ]
+  ],
+  "n": [
+   [
+    "51001",
+    "ERM: any loss + regularizer"
+   ]
+  ]
+ },
+ "50907": {
+  "s": "STORY 9 · STEP 7 · TUNING C",
+  "b": "Small C: wide, forgiving margin; large C: <b>strict and narrow</b>.",
+  "f": [
+   [
+    "50905",
+    "the role of C"
+   ]
+  ],
+  "n": [
+   [
+    "51101",
+    "bias and variance"
+   ],
+   [
+    "51201",
+    "choosing C by validation"
+   ]
+  ]
  }
 });
