@@ -426,5 +426,421 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "ordered dictionaries as trees"
    ]
   ]
+ },
+ "70501": {
+  "s": "STORY 4 · STEP 1 · TREES",
+  "b": "Trees are the backbone of dictionaries and priority queues; this card fixes the words used for every tree that follows.",
+  "f": [
+   [
+    70202,
+    "nodes linked by pointers"
+   ]
+  ],
+  "n": [
+   [
+    70502,
+    "binary trees"
+   ],
+   [
+    70503,
+    "visiting every node once"
+   ]
+  ]
+ },
+ "70502": {
+  "s": "STORY 4 · STEP 2 · BINARY TREES",
+  "b": "Binary trees carry search trees, heaps and codes; their height bound log₂ n is the target of every balanced tree.",
+  "f": [
+   [
+    70501,
+    "tree vocabulary"
+   ],
+   [
+    70205,
+    "the Catalan count again"
+   ]
+  ],
+  "n": [
+   [
+    70601,
+    "binary search trees"
+   ],
+   [
+    70901,
+    "heaps stored by level numbering"
+   ]
+  ]
+ },
+ "70503": {
+  "s": "STORY 4 · STEP 3 · TRAVERSAL",
+  "b": "Traversals turn a tree into a sequence; inorder of a search tree is the sorted order, which ties trees to sorting.",
+  "f": [
+   [
+    70501,
+    "the trees being listed"
+   ]
+  ],
+  "n": [
+   [
+    70601,
+    "inorder of a BST is sorted"
+   ],
+   [
+    71101,
+    "DFS is a preorder walk of a graph"
+   ]
+  ]
+ },
+ "70504": {
+  "s": "STORY 4 · STEP 4 · PREFIX CODES",
+  "b": "Codes as trees: the cost of a code is a weighted depth, which Huffman minimises greedily.",
+  "f": [
+   [
+    70502,
+    "binary trees"
+   ]
+  ],
+  "n": [
+   [
+    70505,
+    "Huffman's optimal code"
+   ]
+  ]
+ },
+ "70505": {
+  "s": "STORY 4 · STEP 5 · HUFFMAN",
+  "b": "The course's first greedy algorithm with a proof: an exchange argument plus optimal substructure.",
+  "f": [
+   [
+    70504,
+    "the cost being minimised"
+   ]
+  ],
+  "n": [
+   [
+    70901,
+    "the priority queue that finds the two lightest"
+   ],
+   [
+    71204,
+    "the next greedy proof: MSTs"
+   ]
+  ]
+ },
+ "70601": {
+  "s": "STORY 3 · STEP 12 · BST",
+  "b": "The ordered dictionary: one comparison per level, so the cost of everything is the height of the tree.",
+  "f": [
+   [
+    70301,
+    "the dictionary ADT"
+   ],
+   [
+    70503,
+    "inorder traversal"
+   ]
+  ],
+  "n": [
+   [
+    70602,
+    "searching and inserting"
+   ],
+   [
+    70604,
+    "how tall a random BST is"
+   ]
+  ]
+ },
+ "70602": {
+  "s": "STORY 3 · STEP 13 · BST SEARCH",
+  "b": "Search and insert walk one path, so their cost is the depth reached.",
+  "f": [
+   [
+    70601,
+    "the BST property"
+   ]
+  ],
+  "n": [
+   [
+    70603,
+    "deleting a node"
+   ],
+   [
+    70605,
+    "what sorted input does to the height"
+   ]
+  ]
+ },
+ "70603": {
+  "s": "STORY 3 · STEP 14 · BST DELETE",
+  "b": "Deletion is the operation that rebalancing schemes must repair afterwards.",
+  "f": [
+   [
+    70602,
+    "search and insert"
+   ]
+  ],
+  "n": [
+   [
+    70604,
+    "average cost of a random BST"
+   ],
+   [
+    70801,
+    "AVL trees"
+   ]
+  ]
+ },
+ "70604": {
+  "s": "STORY 3 · STEP 15 · AVERAGE CASE",
+  "b": "Random insertion keeps BSTs logarithmic on average; the same recurrence will reappear as quicksort's average case.",
+  "f": [
+   [
+    70601,
+    "the BST"
+   ],
+   [
+    70104,
+    "average-case analysis"
+   ]
+  ],
+  "n": [
+   [
+    70605,
+    "the worst case"
+   ],
+   [
+    71403,
+    "quicksort's identical recurrence"
+   ]
+  ]
+ },
+ "70605": {
+  "s": "STORY 3 · STEP 16 · WORST CASE",
+  "b": "Sorted input ruins plain BSTs; the next cards keep trees short by amortizing (splay) or by rebalancing (AVL, red-black, B-trees).",
+  "f": [
+   [
+    70602,
+    "insertion"
+   ]
+  ],
+  "n": [
+   [
+    70701,
+    "splay trees"
+   ],
+   [
+    70801,
+    "AVL trees"
+   ]
+  ]
+ },
+ "70701": {
+  "s": "STORY 3 · STEP 17 · SPLAY",
+  "b": "Splay trees keep no balance information at all; they pay for occasional long paths with the analysis on the next cards.",
+  "f": [
+   [
+    70605,
+    "skewed BSTs"
+   ]
+  ],
+  "n": [
+   [
+    70702,
+    "amortized analysis"
+   ],
+   [
+    70705,
+    "the splay bound"
+   ]
+  ]
+ },
+ "70702": {
+  "s": "STORY 3 · STEP 18 · AMORTIZED",
+  "b": "Amortization averages over a sequence, not over inputs; it is the tool for splay trees, table doubling and binomial queues.",
+  "f": [
+   [
+    70104,
+    "worst, average and amortized"
+   ],
+   [
+    70307,
+    "table doubling"
+   ]
+  ],
+  "n": [
+   [
+    70703,
+    "the binary counter"
+   ],
+   [
+    70705,
+    "splay trees"
+   ]
+  ]
+ },
+ "70703": {
+  "s": "STORY 3 · STEP 19 · COUNTER",
+  "b": "The standard warm-up for amortization; the same carry pattern reappears in binomial queues.",
+  "f": [
+   [
+    70702,
+    "the credit method"
+   ]
+  ],
+  "n": [
+   [
+    70704,
+    "the splay potential"
+   ],
+   [
+    70905,
+    "binomial queue merge = binary addition"
+   ]
+  ]
+ },
+ "70704": {
+  "s": "STORY 3 · STEP 20 · ACCESS LEMMA",
+  "b": "The potential that makes splay trees logarithmic: sizes of subtrees, logged.",
+  "f": [
+   [
+    70703,
+    "credits in action"
+   ],
+   [
+    70701,
+    "the splay steps"
+   ]
+  ],
+  "n": [
+   [
+    70705,
+    "m operations"
+   ]
+  ]
+ },
+ "70705": {
+  "s": "STORY 3 · STEP 21 · SPLAY BOUND",
+  "b": "Splay trees match balanced trees in the amortized sense; the next topic gives worst-case guarantees per operation.",
+  "f": [
+   [
+    70704,
+    "the access lemma"
+   ]
+  ],
+  "n": [
+   [
+    70801,
+    "AVL trees: worst-case O(log n)"
+   ]
+  ]
+ },
+ "70801": {
+  "s": "STORY 3 · STEP 22 · AVL",
+  "b": "The first worst-case balanced tree: balance is kept by rotations after each insert and delete.",
+  "f": [
+   [
+    70605,
+    "the skewed BST"
+   ],
+   [
+    70401,
+    "skip lists: balance by coin flips"
+   ]
+  ],
+  "n": [
+   [
+    70802,
+    "rotations"
+   ],
+   [
+    70803,
+    "red-black trees"
+   ]
+  ]
+ },
+ "70802": {
+  "s": "STORY 3 · STEP 23 · ROTATIONS",
+  "b": "Rotations are the local repair used by AVL, red-black and splay trees alike.",
+  "f": [
+   [
+    70801,
+    "AVL balance"
+   ]
+  ],
+  "n": [
+   [
+    70803,
+    "red-black trees"
+   ]
+  ]
+ },
+ "70803": {
+  "s": "STORY 3 · STEP 24 · RED-BLACK",
+  "b": "Red-black trees trade a weaker height bound for O(1) rotations per update; they are 2-3-4 trees in disguise.",
+  "f": [
+   [
+    70801,
+    "AVL trees"
+   ]
+  ],
+  "n": [
+   [
+    70804,
+    "red-black insertion"
+   ],
+   [
+    70805,
+    "2-3 trees"
+   ]
+  ]
+ },
+ "70804": {
+  "s": "STORY 3 · STEP 25 · RB INSERT",
+  "b": "Few rotations per update is what makes red-black trees the standard balanced tree in practice.",
+  "f": [
+   [
+    70803,
+    "the red-black rules"
+   ]
+  ],
+  "n": [
+   [
+    70805,
+    "2-3 trees: balance by splitting"
+   ]
+  ]
+ },
+ "70805": {
+  "s": "STORY 3 · STEP 26 · 2-3 TREE",
+  "b": "2-3 trees are B-trees of order 3; perfect leaf balance by splitting instead of rotating.",
+  "f": [
+   [
+    70803,
+    "red-black trees"
+   ]
+  ],
+  "n": [
+   [
+    70806,
+    "B-trees for disks"
+   ]
+  ]
+ },
+ "70806": {
+  "s": "STORY 3 · STEP 27 · B-TREE",
+  "b": "B-trees close the dictionary arc: the structure behind database and file-system indexes.",
+  "f": [
+   [
+    70805,
+    "2-3 trees"
+   ]
+  ],
+  "n": [
+   [
+    70901,
+    "priority queues"
+   ]
+  ]
  }
 });
