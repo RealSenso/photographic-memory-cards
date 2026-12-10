@@ -81,7 +81,7 @@ c2 = card(TP, 2, "HEAP OPS", "Insert Percolates Up, Deletemin Percolates Down: O
      "<strong>Down = deletemin.</strong> The moved key only conflicts with its descendants.",
      "<strong>$O(\\log n)$ = one path.</strong> The height of a complete tree."])
 story(c2, "HEAP OPS", "Percolation is the whole machinery of a binary heap; Dijkstra and Prim call it once per edge or vertex.",
-      f=[(70901, "the heap layout")], n=[(70903, "buildheap"), (71305, "heapsort")])
+      f=[(70901, "the heap layout")], n=[(70903, "buildheap"), (71306, "heapsort")])
 
 # ---------- 9.03 Buildheap O(n) ----------
 parts = [heap_tree(HEAP, n=10),
@@ -113,7 +113,7 @@ c3 = card(TP, 3, "BUILDHEAP", "Buildheap in O(n): Most Nodes Are Near the Bottom
      "<strong>$\\sum 2^j(h-j)$ = total work.</strong> Dominated by the many short subtrees at the bottom.",
      "<strong>$n-(h+1)$ = less than $n$.</strong> Linear, which heapsort exploits."])
 story(c3, "BUILDHEAP", "Bottom-up construction is linear; heapsort is buildheap plus n deletemins.",
-      f=[(70902, "percolate down")], n=[(70904, "binomial trees"), (71305, "heapsort")])
+      f=[(70902, "percolate down")], n=[(70904, "binomial trees"), (71306, "heapsort")])
 
 # ---------- 9.04 Binomial trees ----------
 def layout(k, x, y, sx, sy):

@@ -30,7 +30,7 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "compare growth rates and constants"
    ],
    [
-    71501,
+    71503,
     "Ω(n log n) for sorting by comparisons"
    ]
   ]
@@ -110,7 +110,7 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
   ],
   "n": [
    [
-    71503,
+    71502,
     "selection: T(n) ≤ T(n/5) + T(3n/4) + cn, outside the theorem"
    ]
   ]
@@ -882,7 +882,7 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "buildheap"
    ],
    [
-    71305,
+    71306,
     "heapsort"
    ]
   ]
@@ -902,7 +902,7 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "binomial trees"
    ],
    [
-    71305,
+    71306,
     "heapsort"
    ]
   ]
@@ -1326,5 +1326,412 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "tractable and intractable problems"
    ]
   ]
+ },
+ "71301": {
+  "s": "STORY 7 · STEP 1 · BUBBLE",
+  "b": "The simplest sort; its swap count is the inversion count, which also governs insertion sort.",
+  "f": [
+   [
+    70104,
+    "worst and average case"
+   ]
+  ],
+  "n": [
+   [
+    71302,
+    "insertion sort"
+   ],
+   [
+    71304,
+    "why neighbour swaps are slow"
+   ]
+  ]
+ },
+ "71302": {
+  "s": "STORY 7 · STEP 2 · INSERTION",
+  "b": "Insertion sort is the best simple sort on nearly sorted input, and the inner loop of Shellsort.",
+  "f": [
+   [
+    71301,
+    "bubble sort"
+   ],
+   [
+    70201,
+    "shifting in an array"
+   ]
+  ],
+  "n": [
+   [
+    71303,
+    "selection sort"
+   ],
+   [
+    71305,
+    "Shellsort"
+   ]
+  ]
+ },
+ "71303": {
+  "s": "STORY 7 · STEP 3 · SELECTION",
+  "b": "Selection sort's repeated find-min becomes heapsort once a heap does the finding.",
+  "f": [
+   [
+    71302,
+    "insertion sort"
+   ]
+  ],
+  "n": [
+   [
+    71304,
+    "the Ω(n²) barrier"
+   ],
+   [
+    71306,
+    "heapsort"
+   ]
+  ]
+ },
+ "71304": {
+  "s": "STORY 7 · STEP 4 · INVERSIONS",
+  "b": "Inversions explain why the simple sorts are quadratic and point to Shellsort's long-distance moves.",
+  "f": [
+   [
+    71301,
+    "bubble sort"
+   ],
+   [
+    71302,
+    "insertion sort"
+   ]
+  ],
+  "n": [
+   [
+    71305,
+    "Shellsort"
+   ]
+  ]
+ },
+ "71305": {
+  "s": "STORY 7 · STEP 5 · SHELLSORT",
+  "b": "The first sort to break the quadratic barrier, by long-distance moves.",
+  "f": [
+   [
+    71304,
+    "inversions"
+   ],
+   [
+    71302,
+    "insertion sort"
+   ]
+  ],
+  "n": [
+   [
+    71306,
+    "heapsort"
+   ]
+  ]
+ },
+ "71306": {
+  "s": "STORY 7 · STEP 6 · HEAPSORT",
+  "b": "Heapsort is selection sort with a heap: guaranteed n log n, in place, but quicksort is faster on average.",
+  "f": [
+   [
+    70903,
+    "buildheap"
+   ],
+   [
+    71303,
+    "selection sort"
+   ]
+  ],
+  "n": [
+   [
+    71401,
+    "quicksort"
+   ]
+  ]
+ },
+ "71401": {
+  "s": "STORY 7 · STEP 7 · QUICKSORT",
+  "b": "Divide and conquer where the work is in the split; everything depends on how balanced it is.",
+  "f": [
+   [
+    71306,
+    "heapsort"
+   ]
+  ],
+  "n": [
+   [
+    71402,
+    "the worst case"
+   ],
+   [
+    71403,
+    "the average case"
+   ]
+  ]
+ },
+ "71402": {
+  "s": "STORY 7 · STEP 8 · WORST CASE",
+  "b": "Quicksort's worst case is quadratic, but it is rare: the average is n log n.",
+  "f": [
+   [
+    71401,
+    "partition"
+   ]
+  ],
+  "n": [
+   [
+    71403,
+    "average case"
+   ]
+  ]
+ },
+ "71403": {
+  "s": "STORY 7 · STEP 9 · AVERAGE CASE",
+  "b": "Quicksort and random BSTs share one recurrence: the pivot is the root.",
+  "f": [
+   [
+    70604,
+    "random BST path length"
+   ],
+   [
+    71402,
+    "worst case"
+   ]
+  ],
+  "n": [
+   [
+    71404,
+    "mergesort: n log n guaranteed"
+   ]
+  ]
+ },
+ "71404": {
+  "s": "STORY 7 · STEP 10 · MERGESORT",
+  "b": "Guaranteed n log n at the price of extra space; its merge is the basis of sorting files on disk.",
+  "f": [
+   [
+    70105,
+    "the mergesort recurrence"
+   ],
+   [
+    71403,
+    "quicksort's average"
+   ]
+  ],
+  "n": [
+   [
+    71405,
+    "external and multiway merging"
+   ]
+  ]
+ },
+ "71405": {
+  "s": "STORY 7 · STEP 11 · EXTERNAL SORT",
+  "b": "Mergesort scales to disk; next, how fast can any comparison sort be?",
+  "f": [
+   [
+    71404,
+    "mergesort"
+   ],
+   [
+    70806,
+    "B-trees: also built for disks"
+   ]
+  ],
+  "n": [
+   [
+    71503,
+    "the Ω(n log n) lower bound"
+   ]
+  ]
+ },
+ "71501": {
+  "s": "STORY 7 · STEP 12 · SELECTION",
+  "b": "Selection needs only one side of each split; a clever pivot makes it linear even in the worst case.",
+  "f": [
+   [
+    70903,
+    "buildheap"
+   ],
+   [
+    71401,
+    "partition"
+   ]
+  ],
+  "n": [
+   [
+    71502,
+    "median of medians"
+   ]
+  ]
+ },
+ "71502": {
+  "s": "STORY 7 · STEP 13 · MEDIAN OF MEDIANS",
+  "b": "A recurrence the master theorem cannot handle, solved by substitution: worst-case linear selection.",
+  "f": [
+   [
+    71501,
+    "quickselect"
+   ],
+   [
+    70106,
+    "recurrences"
+   ]
+  ],
+  "n": [
+   [
+    71503,
+    "lower bounds for sorting"
+   ]
+  ]
+ },
+ "71503": {
+  "s": "STORY 7 · STEP 14 · LOWER BOUND",
+  "b": "The limit of comparison sorting; the next card shows it holds on average too.",
+  "f": [
+   [
+    70102,
+    "Ω notation"
+   ],
+   [
+    71404,
+    "mergesort"
+   ]
+  ],
+  "n": [
+   [
+    71504,
+    "average-case lower bound"
+   ],
+   [
+    71505,
+    "radix sort sidesteps it"
+   ]
+  ]
+ },
+ "71504": {
+  "s": "STORY 7 · STEP 15 · AVERAGE BOUND",
+  "b": "Comparison sorting is Θ(n log n) on average as well; only key-as-address methods go faster.",
+  "f": [
+   [
+    71503,
+    "the worst-case bound"
+   ],
+   [
+    71403,
+    "quicksort's average"
+   ]
+  ],
+  "n": [
+   [
+    71505,
+    "bin and radix sort"
+   ]
+  ]
+ },
+ "71505": {
+  "s": "STORY 7 · STEP 16 · RADIX SORT",
+  "b": "Sorting without comparisons escapes Ω(n log n); it closes the sorting arc before NP-completeness.",
+  "f": [
+   [
+    71504,
+    "the average lower bound"
+   ],
+   [
+    70302,
+    "pigeonholes as lists"
+   ]
+  ],
+  "n": [
+   [
+    71601,
+    "tractable and intractable problems"
+   ]
+  ]
+ },
+ "71601": {
+  "s": "STORY 8 · STEP 1 · TRACTABILITY",
+  "b": "The last topic asks which problems have efficient algorithms at all.",
+  "f": [
+   [
+    70103,
+    "growth rates"
+   ],
+   [
+    71206,
+    "the TSP"
+   ]
+  ],
+  "n": [
+   [
+    71602,
+    "decision versus optimisation"
+   ]
+  ]
+ },
+ "71602": {
+  "s": "STORY 8 · STEP 2 · DECISION",
+  "b": "Recasting problems as yes/no questions lets P and NP be defined cleanly.",
+  "f": [
+   [
+    71601,
+    "tractability"
+   ]
+  ],
+  "n": [
+   [
+    71603,
+    "P and NP"
+   ]
+  ]
+ },
+ "71603": {
+  "s": "STORY 8 · STEP 3 · P AND NP",
+  "b": "NP collects the problems with easily checked answers; reductions compare their difficulty.",
+  "f": [
+   [
+    71602,
+    "decision problems"
+   ]
+  ],
+  "n": [
+   [
+    71604,
+    "polynomial reductions"
+   ]
+  ]
+ },
+ "71604": {
+  "s": "STORY 8 · STEP 4 · REDUCTIONS",
+  "b": "Reductions order problems by difficulty; at the top of NP sit the NP-complete problems.",
+  "f": [
+   [
+    71603,
+    "P and NP"
+   ]
+  ],
+  "n": [
+   [
+    71605,
+    "NP-complete problems"
+   ]
+  ]
+ },
+ "71605": {
+  "s": "STORY 8 · STEP 5 · NP-COMPLETE",
+  "b": "The end of the course: some problems seem to need exponential time, and reductions show which.",
+  "f": [
+   [
+    71604,
+    "reductions"
+   ],
+   [
+    71206,
+    "TSP heuristics and bounds"
+   ]
+  ],
+  "n": []
  }
 });

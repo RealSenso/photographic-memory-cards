@@ -77,7 +77,7 @@ c2 = card(TP, 2, "TIGHT BOUND", "Big-Ω and Big-Θ: Lower and Tight Bounds",
      "<strong>$C_2g(n)$ = the ceiling.</strong> The O part: from $n_0$ on, the work is at most a fixed multiple of $g$.",
      "<strong>Same $n_0$ for both.</strong> Take the larger of the two thresholds; past it $f$ is squeezed between the two curves."])
 story(c2, "TIGHT BOUND", "With a floor and a ceiling, a running time gets one growth rate: Θ is what exam answers should state.",
-      f=[(70101, "the upper half of Θ")], n=[(70103, "compare growth rates and constants"), (71501, "Ω(n log n) for sorting by comparisons")])
+      f=[(70101, "the upper half of Θ")], n=[(70103, "compare growth rates and constants"), (71503, "Ω(n log n) for sorting by comparisons")])
 
 # ---------- 1.03 Growth rates and the constant ----------
 x0, y0 = 30, 120
@@ -237,4 +237,4 @@ c6 = card(TP, 6, "RECURRENCE", "The Master Theorem for T(n) = aT(n/b) + f(n)",
      "<strong>$f(n)$ = the root.</strong> The work to divide and combine at the top level.",
      "<strong>$af(n/b)\\le cf(n)$ = shrinking levels.</strong> The regularity condition that makes the per-level sums a decreasing geometric series."])
 story(c6, "MASTER THEOREM", "One rule settles most divide-and-conquer recurrences in the course: mergesort, quicksort's best case, median of medians.",
-      f=[(70105, "the recursion tree it generalises")], n=[(71503, "selection: T(n) ≤ T(n/5) + T(3n/4) + cn, outside the theorem")])
+      f=[(70105, "the recursion tree it generalises")], n=[(71502, "selection: T(n) ≤ T(n/5) + T(3n/4) + cn, outside the theorem")])
