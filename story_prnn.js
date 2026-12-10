@@ -1310,5 +1310,620 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "next: kernels"
    ]
   ]
+ },
+ "61301": {
+  "s": "STORY 13 · STEP 1 · THE LIFT",
+  "b": "Map the mangoes up with <b>φ</b>; the dual only needs <b>k(xᵢ, xⱼ) = φ(xᵢ)ᵀφ(xⱼ)</b>.",
+  "f": [
+   [
+    61207,
+    "linear SVM"
+   ],
+   [
+    61204,
+    "the dual uses xᵢᵀxⱼ"
+   ],
+   [
+    60902,
+    "feature maps"
+   ]
+  ],
+  "n": [
+   [
+    61302,
+    "which k are allowed?"
+   ]
+  ]
+ },
+ "61302": {
+  "s": "STORY 13 · STEP 2 · MERCER",
+  "b": "If every Gram matrix is <b>PSD</b>, k is a dot product after some lift.",
+  "f": [
+   [
+    61301,
+    "the kernel trick"
+   ]
+  ],
+  "n": [
+   [
+    61303,
+    "kernels in use"
+   ]
+  ]
+ },
+ "61303": {
+  "s": "STORY 13 · STEP 3 · KERNEL ZOO",
+  "b": "Polynomial, <b>Gaussian</b> and sigmoid kernels; (1 + xᵀz)² hides a 6-D φ.",
+  "f": [
+   [
+    61302,
+    "validity"
+   ]
+  ],
+  "n": [
+   [
+    61304,
+    "plug into the SVM"
+   ]
+  ]
+ },
+ "61304": {
+  "s": "STORY 13 · STEP 4 · KERNEL SVM",
+  "b": "Same dual with <b>k(xᵢ, xⱼ)</b>; score new mangoes by <b>Σ μᵢyᵢk(xᵢ, x) + b</b>.",
+  "f": [
+   [
+    61303,
+    "kernels"
+   ],
+   [
+    61206,
+    "soft-margin dual"
+   ],
+   [
+    61205,
+    "the offset"
+   ]
+  ],
+  "n": [
+   [
+    61401,
+    "next: learn φ with a network"
+   ]
+  ]
+ },
+ "61401": {
+  "s": "STORY 14 · STEP 1 · ONE NEURON",
+  "b": "The <b>perceptron</b> sign(wᵀx) learns from mistakes and stops if the tray is separable.",
+  "f": [
+   [
+    61304,
+    "kernel SVM"
+   ],
+   [
+    61201,
+    "separability"
+   ]
+  ],
+  "n": [
+   [
+    61402,
+    "stack layers"
+   ]
+  ]
+ },
+ "61402": {
+  "s": "STORY 14 · STEP 2 · LAYERS",
+  "b": "An <b>MLP</b> alternates linear maps and squashes: W₃ᵀσ(W₂ᵀσ(W₁ᵀx)).",
+  "f": [
+   [
+    61401,
+    "one neuron"
+   ],
+   [
+    60903,
+    "the sigmoid"
+   ]
+  ],
+  "n": [
+   [
+    61403,
+    "how much can it express?"
+   ]
+  ]
+ },
+ "61403": {
+  "s": "STORY 14 · STEP 3 · UNIVERSAL",
+  "b": "One wide hidden layer can approximate <b>any continuous f</b> on a compact set.",
+  "f": [
+   [
+    61402,
+    "the MLP"
+   ]
+  ],
+  "n": [
+   [
+    61404,
+    "how to train it"
+   ]
+  ]
+ },
+ "61404": {
+  "s": "STORY 14 · STEP 4 · NOTATION",
+  "b": "Name each neuron's <b>zˡⱼ</b>, <b>aˡⱼ</b> and its error <b>δˡⱼ = ∂R̂/∂zˡⱼ</b>.",
+  "f": [
+   [
+    61403,
+    "existence"
+   ],
+   [
+    60905,
+    "gradient descent"
+   ]
+  ],
+  "n": [
+   [
+    61405,
+    "the equations"
+   ]
+  ]
+ },
+ "61405": {
+  "s": "STORY 14 · STEP 5 · BACKPROP",
+  "b": "Errors flow back: <b>δˡ = Σ δˡ⁺¹ w σ′</b>, and ∂R̂/∂w = δ·a.",
+  "f": [
+   [
+    61404,
+    "notation"
+   ]
+  ],
+  "n": [
+   [
+    61406,
+    "one full step"
+   ]
+  ]
+ },
+ "61406": {
+  "s": "STORY 14 · STEP 6 · ONE STEP",
+  "b": "A gradient step is a <b>forward pass</b> (a's) plus a <b>backward pass</b> (δ's).",
+  "f": [
+   [
+    61405,
+    "backprop"
+   ],
+   [
+    60905,
+    "θ ← θ − α∇R̂"
+   ]
+  ],
+  "n": [
+   [
+    61501,
+    "next: convolutional networks"
+   ],
+   [
+    61801,
+    "better optimisers"
+   ]
+  ]
+ },
+ "61501": {
+  "s": "STORY 15 · STEP 1 · LOCAL AND SHARED",
+  "b": "A CNN is an <b>MLP with two hard constraints</b>: local receptive fields and shared weights.",
+  "f": [
+   [
+    61402,
+    "the MLP"
+   ],
+   [
+    61406,
+    "trained by backprop"
+   ]
+  ],
+  "n": [
+   [
+    61502,
+    "how big is the output"
+   ]
+  ]
+ },
+ "61502": {
+  "s": "STORY 15 · STEP 2 · SIZES",
+  "b": "Output <b>(H − F + 2P)/S + 1</b> wide and K deep; F·F·Dᵢₙ + 1 weights per filter.",
+  "f": [
+   [
+    61501,
+    "the conv layer"
+   ]
+  ],
+  "n": [
+   [
+    61503,
+    "shrink with pooling"
+   ],
+   [
+    61504,
+    "worked example"
+   ]
+  ]
+ },
+ "61503": {
+  "s": "STORY 15 · STEP 3 · POOLING",
+  "b": "<b>Max or average</b> over 2 × 2 blocks halves height and width and keeps depth.",
+  "f": [
+   [
+    61502,
+    "conv sizes"
+   ]
+  ],
+  "n": [
+   [
+    61504,
+    "worked example"
+   ]
+  ]
+ },
+ "61504": {
+  "s": "STORY 15 · STEP 4 · TUTORIAL 14",
+  "b": "5 × 5 × 3 with K = 2, F = 3, S = 2, P = 1 gives <b>3 × 3 × 2</b>; max pool gives [6 8; 3 4].",
+  "f": [
+   [
+    61502,
+    "size formula"
+   ],
+   [
+    61503,
+    "pooling"
+   ]
+  ],
+  "n": [
+   [
+    61505,
+    "whole networks"
+   ]
+  ]
+ },
+ "61505": {
+  "s": "STORY 15 · STEP 5 · WHOLE NETWORKS",
+  "b": "Conv–pool stacks end in an <b>MLP</b> (classify) or stay <b>fully convolutional</b> (segment).",
+  "f": [
+   [
+    61504,
+    "the layers"
+   ],
+   [
+    61402,
+    "the MLP head"
+   ]
+  ],
+  "n": [
+   [
+    61601,
+    "next: sequences and RNNs"
+   ]
+  ]
+ },
+ "61601": {
+  "s": "STORY 16 · STEP 1 · THE CELL",
+  "b": "One cell, <b>shared across days</b>: hₜ = σ(w₁hₜ₋₁ + w₂xₜ + b₁), ŷₜ = w₃hₜ + b₂.",
+  "f": [
+   [
+    61505,
+    "from photos to sequences"
+   ],
+   [
+    61402,
+    "the MLP layer"
+   ]
+  ],
+  "n": [
+   [
+    61602,
+    "training it"
+   ]
+  ]
+ },
+ "61602": {
+  "s": "STORY 16 · STEP 2 · BPTT",
+  "b": "Unroll and backprop: gradients flow <b>right to left</b> and <b>top to bottom</b>.",
+  "f": [
+   [
+    61601,
+    "the cell"
+   ],
+   [
+    61405,
+    "backprop equations"
+   ]
+  ],
+  "n": [
+   [
+    61603,
+    "the long products"
+   ]
+  ]
+ },
+ "61603": {
+  "s": "STORY 16 · STEP 3 · VANISHING",
+  "b": "‖∂hₜ₊ₙ/∂hₜ‖ ≤ <b>λₘₐₓⁿ</b>: early days fade or explode.",
+  "f": [
+   [
+    61602,
+    "BPTT"
+   ]
+  ],
+  "n": [
+   [
+    61604,
+    "the fix"
+   ]
+  ]
+ },
+ "61604": {
+  "s": "STORY 16 · STEP 4 · ADDITIVE UPDATE",
+  "b": "<b>hₜ = αₜ⊙hₜ₋₁ + βₜ⊙h̃ₜ</b> makes ∂hₜ/∂hₜ₋₁ ≈ I.",
+  "f": [
+   [
+    61603,
+    "vanishing gradients"
+   ]
+  ],
+  "n": [
+   [
+    61605,
+    "β = 1 − α: GRU"
+   ],
+   [
+    61606,
+    "both learnt: LSTM"
+   ]
+  ]
+ },
+ "61605": {
+  "s": "STORY 16 · STEP 5 · GRU",
+  "b": "Update gate αₜ and reset gate rₜ: <b>hₜ = αₜ⊙hₜ₋₁ + (1 − αₜ)⊙h̃ₜ</b>.",
+  "f": [
+   [
+    61604,
+    "additive update"
+   ]
+  ],
+  "n": [
+   [
+    61606,
+    "LSTM"
+   ]
+  ]
+ },
+ "61606": {
+  "s": "STORY 16 · STEP 6 · LSTM",
+  "b": "A separate cell state: <b>Cₜ = fₜ⊙Cₜ₋₁ + iₜ⊙C̃ₜ</b>, hₜ = oₜ⊙tanh(Cₜ).",
+  "f": [
+   [
+    61604,
+    "additive update"
+   ],
+   [
+    61605,
+    "GRU"
+   ]
+  ],
+  "n": [
+   [
+    61701,
+    "next: attention"
+   ]
+  ]
+ },
+ "61701": {
+  "s": "STORY 17 · STEP 1 · LOOK BACK",
+  "b": "Keep every encoder state and let the decoder take a <b>weighted average</b> Σ αₜhₜ.",
+  "f": [
+   [
+    61606,
+    "LSTM encoders"
+   ],
+   [
+    61601,
+    "the RNN cell"
+   ]
+  ],
+  "n": [
+   [
+    61702,
+    "self-attention"
+   ]
+  ]
+ },
+ "61702": {
+  "s": "STORY 17 · STEP 2 · SELF-ATTENTION",
+  "b": "Queries, keys and values: <b>softmax(QKᵀ/√dₖ)V</b>, every day against every day.",
+  "f": [
+   [
+    61701,
+    "attention weights"
+   ],
+   [
+    60904,
+    "softmax"
+   ]
+  ],
+  "n": [
+   [
+    61703,
+    "several heads"
+   ]
+  ]
+ },
+ "61703": {
+  "s": "STORY 17 · STEP 3 · HEADS",
+  "b": "Run m attentions, <b>concatenate</b>, and mix with a learnt matrix.",
+  "f": [
+   [
+    61702,
+    "one head"
+   ]
+  ],
+  "n": [
+   [
+    61704,
+    "normalisation"
+   ],
+   [
+    61705,
+    "the block"
+   ]
+  ]
+ },
+ "61704": {
+  "s": "STORY 17 · STEP 4 · NORMALISE",
+  "b": "Standardise activations over the batch or over the features; <b>γ, β</b> learnt.",
+  "f": [
+   [
+    61101,
+    "regularisation"
+   ],
+   [
+    61703,
+    "MHA outputs"
+   ]
+  ],
+  "n": [
+   [
+    61705,
+    "inside the block"
+   ]
+  ]
+ },
+ "61705": {
+  "s": "STORY 17 · STEP 5 · THE BLOCK",
+  "b": "<b>MHA → add → LN → FCL → add → LN</b>, stacked, then linear + softmax.",
+  "f": [
+   [
+    61703,
+    "MHA"
+   ],
+   [
+    61704,
+    "layer norm"
+   ],
+   [
+    61604,
+    "additive paths"
+   ]
+  ],
+  "n": [
+   [
+    61706,
+    "order"
+   ]
+  ]
+ },
+ "61706": {
+  "s": "STORY 17 · STEP 6 · ORDER",
+  "b": "Attention ignores order; add a <b>sinusoidal position code</b> to each token.",
+  "f": [
+   [
+    61705,
+    "the input"
+   ]
+  ],
+  "n": [
+   [
+    61801,
+    "next: how to train it"
+   ]
+  ]
+ },
+ "61801": {
+  "s": "STORY 18 · STEP 1 · A HANDFUL AT A TIME",
+  "b": "Train on random <b>mini-batches</b>: cheap, noisy gradient steps.",
+  "f": [
+   [
+    60905,
+    "gradient descent"
+   ],
+   [
+    61106,
+    "SGD as a regulariser"
+   ],
+   [
+    61706,
+    "the transformer to train"
+   ]
+  ],
+  "n": [
+   [
+    61802,
+    "adaptive steps"
+   ]
+  ]
+ },
+ "61802": {
+  "s": "STORY 18 · STEP 2 · ADAPTIVE STEPS",
+  "b": "<b>Momentum</b> averages gradients; <b>RMSProp</b> divides by their RMS.",
+  "f": [
+   [
+    61801,
+    "plain SGD"
+   ]
+  ],
+  "n": [
+   [
+    61803,
+    "combine both"
+   ]
+  ]
+ },
+ "61803": {
+  "s": "STORY 18 · STEP 3 · ADAM",
+  "b": "Adam steps by <b>α mₜ / √vₜ</b>: momentum's direction, RMSProp's scale.",
+  "f": [
+   [
+    61802,
+    "momentum and RMSProp"
+   ]
+  ],
+  "n": [
+   [
+    61804,
+    "reuse a trained net"
+   ]
+  ]
+ },
+ "61804": {
+  "s": "STORY 18 · STEP 4 · REUSE",
+  "b": "Tap a trained net at layer l and <b>train only a head</b>; or share one body across tasks.",
+  "f": [
+   [
+    61803,
+    "training the body"
+   ],
+   [
+    61402,
+    "layers of an MLP"
+   ]
+  ],
+  "n": [
+   [
+    61805,
+    "a small student"
+   ]
+  ]
+ },
+ "61805": {
+  "s": "STORY 18 · STEP 5 · DISTIL",
+  "b": "A small student matches the teacher's layer via a <b>divergence D</b> between layer-l distributions, plus the label loss.",
+  "f": [
+   [
+    61804,
+    "tapping a layer"
+   ],
+   [
+    60202,
+    "KL divergence"
+   ]
+  ],
+  "n": []
  }
 });
