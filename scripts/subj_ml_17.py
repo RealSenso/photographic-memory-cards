@@ -68,8 +68,7 @@ def d6():
     w = [0.1, 0.6, 0.05, 0.25]
     for j, wt in enumerate(w):
         x = 40 + j * 52
-        out += node(x, 104, 36, 14, ["soft", "yellow", "and", "fragrant"][j], sz=6) + L(x, 96, 120, 50, round(0.4 + 1.3 * wt, 2))
-        out += N(x + (8 if j < 2 else -8), 84, f"{wt:.2f}", 6, "end" if j < 2 else "start")
+        out += node(x, 104, 46, 18, ["soft", "yellow", "and", "fragrant"][j], f"u = {wt:.2f}", sz=5.6) + L(x, 95, 120, 48, round(0.4 + 1.3 * wt, 2))
     out += node(120, 40, 70, 16, "new z for “fragrant”", sz=6)
     return (out + N(120, 20, "sᵢⱼ = qᵢᵀkⱼ/√d, uᵢⱼ = softmax over j", 6.3)
             + N(120, 126, "zᵢ ← ∑ⱼ uᵢⱼ vⱼ + zᵢ", 6.8) + N(120, 140, "q = Qz, k = Kz, v = Vz", 6.2))

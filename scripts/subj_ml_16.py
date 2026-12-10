@@ -13,15 +13,15 @@ def d1():
         out += N(x + 23, 74, f"α{'₁₂₃'[k]} h{'₁₂₃'[k]}", 6.5) + (N(x + 52, 46, "+", 8) if k < 2 else "")
     out += N(206, 46, "=", 8)
     out += R(24, 84, 192, 30, "#fff", 0.8) + P("M 40 86 L 40 96 L 70 96 L 70 104 L 110 104 L 110 92 L 160 92 L 160 112", w=1.2)
-    return (out + N(120, 124, "H_T = ∑ₜ αₜhₜ: many crude cuts make a fine boundary", 6.3)
+    return (out + N(120, 124, "H = ∑ₜ αₜhₜ: many crude cuts make a fine boundary", 6.3)
             + N(120, 138, "each hₜ only slightly better than chance", 6.3))
 
 def d2():
-    out = L(20, 100, 220, 100, 0.6) + N(220, 110, "training points", 6.2, "end")
+    out = L(20, 72, 220, 72, 0.6) + N(220, 104, "training points", 6.2, "end")
     xs = [36, 62, 88, 114, 140, 166, 192]
     r = [-18, 10, -24, 14, 20, -8, -16]
     for x, v in zip(xs, r):
-        out += arrow(x, 100, x, 100 + v * 1.6 if v < 0 else 100 - v * 1.6, 0.8)
+        out += arrow(x, 72, x, 72 - v * 1.2, 0.8)
     return (out + N(120, 22, "rᵢ = ∂ℓ/∂H(xᵢ): how each prediction should move", 6.3)
             + N(120, 120, "pick h with ∑ rᵢ h(xᵢ) < 0, step H ← H + α h", 6.3)
             + N(120, 136, "gradient descent where the steps are functions", 6.3))
@@ -44,7 +44,7 @@ def d4():
         out += mango(x, y, sw, s)
     out += dash(120, 112, 120, 18, 0.9)
     return (out + N(176, 26, "missed → heavier", 6.2) + N(70, 106, "missed → heavier", 6.2)
-            + N(120, 134, "next stump minimises the weighted error ε", 6.3) + legend(170, 126))
+            + N(120, 136, "next stump minimises the weighted error ε", 6.3) + legend(30, 126))
 
 def d5():
     out = ax(24, 112, 226, 18)
@@ -57,7 +57,7 @@ def d5():
 def d6():
     out = ax(24, 112, 226, 18)
     out += curve(lambda x: 112 - 86 * math.exp(-(x - 24) / 40), 26, 222)
-    out += poly([(26, 72), (50, 72), (50, 86), (80, 86), (80, 98), (110, 98), (110, 112), (222, 112)], 1, "3 2")
+    out += poly([(26, 80), (44, 80), (44, 94), (64, 94), (64, 104), (90, 104), (90, 112), (222, 112)], 1, "3 2")
     return (out + N(222, 124, "boosting rounds T", 6.3, "end") + N(30, 18, "training", 6.3, "start")
             + N(120, 40, "exponential loss ≤ n(1 − 4c²)^(T/2) (solid)", 6.2)
             + N(160, 104, "0/1 error (dashed)", 6.2) + N(120, 136, "zero training error after O(log n) rounds", 6.3))

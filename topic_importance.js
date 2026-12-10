@@ -533,6 +533,113 @@ window.TOPIC_IMPORTANCE = {
       pyqWeight: "High",
       reason: "Infinitesimal generator Q (Q 1 = 0), Kolmogorov Backward/Forward ODEs, stationary π^T Q = 0^T, birth-death queues."
     }
+  },
+  // ==========================================
+  // ML (Cornell CS 4780) - 17 Topics, no PYQs yet
+  // ==========================================
+  "ML": {
+    "01_ML_Setup_and_Generalization": {
+      tier: "yellow",
+      label: "Foundational",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. Foundational setup: hypotheses, losses, train/validation/test splits, no free lunch."
+    },
+    "02_kNN_and_the_Curse_of_Dimensionality": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. k-NN, Bayes optimal error, Cover–Hart bound and the curse of dimensionality."
+    },
+    "03_The_Perceptron": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. Perceptron algorithm and its 1/γ² mistake bound."
+    },
+    "04_MLE_MAP_and_Bayesian_Estimation": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. MLE vs MAP and the Beta–Bernoulli example; basis for regularization as a prior."
+    },
+    "05_Naive_Bayes": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. Naive Bayes assumption, its three variants, and why it is a linear classifier."
+    },
+    "06_Logistic_Regression": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. Logistic regression: log-loss, gradient, MAP with ℓ2; central to everything after."
+    },
+    "07_Gradient_Descent_Adagrad_and_Newton": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. Gradient descent, step size, Adagrad and Newton's method; used to train every later model."
+    },
+    "08_Linear_Regression_OLS_and_Ridge": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. OLS closed form and ridge as MAP; the template regression model."
+    },
+    "09_Support_Vector_Machines": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. Hard/soft-margin SVM, support vectors, hinge loss; a core course pillar."
+    },
+    "10_Empirical_Risk_Minimization_Losses_and_Regularizers": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. ERM template: classification/regression losses and ℓ1/ℓ2 regularizers."
+    },
+    "11_Bias_Variance_Tradeoff": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. Bias–variance decomposition with proof; drives model choice, bagging and boosting."
+    },
+    "12_Model_Selection_and_Cross_Validation": {
+      tier: "yellow",
+      label: "Foundational",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. Cross-validation, hyperparameter search and early stopping; mostly procedural."
+    },
+    "13_Kernels_and_Kernel_Machines": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. Kernel trick, valid kernels, kernel ridge and the kernel SVM dual."
+    },
+    "14_Decision_Trees_ID3_and_CART": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. ID3/CART, Gini and entropy impurity."
+    },
+    "15_Bagging_and_Random_Forests": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. Bagging, the 1/e out-of-bag fraction, OOB error and random forests."
+    },
+    "16_Boosting_AdaBoost_and_Gradient_Boosting": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. Functional gradient descent, GBRT and AdaBoost with its training-error bound."
+    },
+    "17_Neural_Networks_CNNs_and_Transformers": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "None yet",
+      reason: "No PYQs yet; tier from how central the topic is in CS 4780. MLPs, backprop, CNNs, self-attention and transformers."
+    }
   }
 };
 
