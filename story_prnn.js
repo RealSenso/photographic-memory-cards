@@ -686,5 +686,397 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "next: a prior on θ"
    ]
   ]
+ },
+ "60701": {
+  "s": "STORY 7 · STEP 1 · A PRIOR",
+  "b": "Small samples fool MLE; put a <b>prior</b> on θ and take the posterior's mode, the <b>MAP</b>.",
+  "f": [
+   [
+    60203,
+    "MLE"
+   ],
+   [
+    60206,
+    "MLE at the edge"
+   ]
+  ],
+  "n": [
+   [
+    60702,
+    "a conjugate example"
+   ]
+  ]
+ },
+ "60702": {
+  "s": "STORY 7 · STEP 2 · PSEUDO-COUNTS",
+  "b": "A Beta prior for a Bernoulli acts as <b>imagined counts</b>; the posterior is Beta again.",
+  "f": [
+   [
+    60701,
+    "prior and posterior"
+   ]
+  ],
+  "n": [
+   [
+    60703,
+    "a Gaussian mean"
+   ],
+   [
+    60704,
+    "more data"
+   ]
+  ]
+ },
+ "60703": {
+  "s": "STORY 7 · STEP 3 · PRECISION",
+  "b": "For a Gaussian mean, <b>precisions add</b> and μₙ is a weighted average of μ₀ and x̄.",
+  "f": [
+   [
+    60702,
+    "conjugacy"
+   ],
+   [
+    60204,
+    "Gaussian MLE"
+   ]
+  ],
+  "n": [
+   [
+    60704,
+    "the large-n limit"
+   ]
+  ]
+ },
+ "60704": {
+  "s": "STORY 7 · STEP 4 · WASHED OUT",
+  "b": "The prior is one fixed term; with enough data <b>MAP → MLE</b>.",
+  "f": [
+   [
+    60703,
+    "precision-weighted mean"
+   ]
+  ],
+  "n": [
+   [
+    60705,
+    "a worked decision"
+   ],
+   [
+    61103,
+    "ridge is MAP"
+   ]
+  ]
+ },
+ "60705": {
+  "s": "STORY 7 · STEP 5 · WORKED",
+  "b": "Two candidate θs, equal prior: the switch is where the <b>log-likelihood ratio</b> crosses zero.",
+  "f": [
+   [
+    60704,
+    "MAP vs MLE"
+   ]
+  ],
+  "n": [
+   [
+    60801,
+    "next: no parametric form at all"
+   ]
+  ]
+ },
+ "60801": {
+  "s": "STORY 8 · STEP 1 · JUST COUNT",
+  "b": "Without a parametric form: count k points in a small volume V, and <b>p(x) ≈ k/(nV)</b>.",
+  "f": [
+   [
+    60705,
+    "parametric estimation"
+   ],
+   [
+    60203,
+    "MLE of a rate"
+   ]
+  ],
+  "n": [
+   [
+    60802,
+    "fix V: Parzen"
+   ]
+  ]
+ },
+ "60802": {
+  "s": "STORY 8 · STEP 2 · PARZEN",
+  "b": "Fix the window: a <b>hypercube</b> on every sample, summed and normalised by nhᵈ.",
+  "f": [
+   [
+    60801,
+    "k/(nV)"
+   ]
+  ],
+  "n": [
+   [
+    60803,
+    "smooth bumps"
+   ]
+  ]
+ },
+ "60803": {
+  "s": "STORY 8 · STEP 3 · BANDWIDTH",
+  "b": "Smooth kernels make a smooth estimate; the <b>bandwidth h</b> trades spikes for blur.",
+  "f": [
+   [
+    60802,
+    "hard windows"
+   ]
+  ],
+  "n": [
+   [
+    60804,
+    "fix k instead"
+   ],
+   [
+    61005,
+    "the same trade-off in models"
+   ]
+  ]
+ },
+ "60804": {
+  "s": "STORY 8 · STEP 4 · kNN DENSITY",
+  "b": "Fix k and let the <b>volume adapt</b>: small where data are dense.",
+  "f": [
+   [
+    60803,
+    "fixed bandwidth"
+   ]
+  ],
+  "n": [
+   [
+    60805,
+    "classify with it"
+   ]
+  ]
+ },
+ "60805": {
+  "s": "STORY 8 · STEP 5 · VOTE",
+  "b": "Neighbour counts estimate the posterior, <b>kᵢ/k</b>: a majority vote within 2× of Bayes.",
+  "f": [
+   [
+    60804,
+    "kNN density"
+   ],
+   [
+    60402,
+    "the Bayes floor"
+   ]
+  ],
+  "n": [
+   [
+    60901,
+    "next: linear models"
+   ]
+  ]
+ },
+ "60901": {
+  "s": "STORY 9 · STEP 1 · LEAST SQUARES",
+  "b": "For a linear rule, squared-loss ERM is solved by the <b>normal equations</b> θ* = (XᵀX)⁻¹XᵀY.",
+  "f": [
+   [
+    60303,
+    "least squares = MLE"
+   ],
+   [
+    60805,
+    "non-parametric so far"
+   ]
+  ],
+  "n": [
+   [
+    60902,
+    "bend it with features"
+   ]
+  ]
+ },
+ "60902": {
+  "s": "STORY 9 · STEP 2 · FEATURES",
+  "b": "A fixed <b>feature map φ</b> makes the fit nonlinear in x but still linear in θ.",
+  "f": [
+   [
+    60901,
+    "OLS"
+   ]
+  ],
+  "n": [
+   [
+    60903,
+    "classification"
+   ],
+   [
+    61301,
+    "features via kernels"
+   ]
+  ]
+ },
+ "60903": {
+  "s": "STORY 9 · STEP 3 · SIGMOID",
+  "b": "For labels, squash θᵀx with a <b>sigmoid</b> and threshold: a linear boundary.",
+  "f": [
+   [
+    60902,
+    "linear in θ"
+   ]
+  ],
+  "n": [
+   [
+    60904,
+    "more than two classes"
+   ]
+  ]
+ },
+ "60904": {
+  "s": "STORY 9 · STEP 4 · SOFTMAX",
+  "b": "<b>Softmax</b> gives k chances; <b>cross-entropy</b> charges the true class.",
+  "f": [
+   [
+    60903,
+    "two classes"
+   ],
+   [
+    60305,
+    "CE = categorical NLL"
+   ]
+  ],
+  "n": [
+   [
+    60905,
+    "no closed form: descend"
+   ]
+  ]
+ },
+ "60905": {
+  "s": "STORY 9 · STEP 5 · DESCEND",
+  "b": "Without a closed form, step against the gradient: <b>θ ← θ − α∇R̂</b>.",
+  "f": [
+   [
+    60904,
+    "softmax ERM"
+   ]
+  ],
+  "n": [
+   [
+    60906,
+    "a worked OLS"
+   ],
+   [
+    61801,
+    "stochastic and adaptive steps"
+   ]
+  ]
+ },
+ "60906": {
+  "s": "STORY 9 · STEP 6 · WORKED",
+  "b": "Three mangoes: θ* = (1/3, 3/2), residuals <b>orthogonal</b> to the columns.",
+  "f": [
+   [
+    60901,
+    "normal equations"
+   ]
+  ],
+  "n": [
+   [
+    61001,
+    "next: does it generalise?"
+   ]
+  ]
+ },
+ "61001": {
+  "s": "STORY 10 · STEP 1 · TOMORROW'S CRATE",
+  "b": "Zero training error is not the goal; the <b>true risk</b> on new data is.",
+  "f": [
+   [
+    60906,
+    "a fitted line"
+   ],
+   [
+    60302,
+    "ERM vs risk"
+   ]
+  ],
+  "n": [
+   [
+    61002,
+    "average over crates"
+   ]
+  ]
+ },
+ "61002": {
+  "s": "STORY 10 · STEP 2 · THE AVERAGE RULE",
+  "b": "Average the learned rule over crates: <b>h̄</b>, still in the model class.",
+  "f": [
+   [
+    61001,
+    "generalisation"
+   ],
+   [
+    60304,
+    "h* = E[Y | x]"
+   ]
+  ],
+  "n": [
+   [
+    61003,
+    "split the error"
+   ]
+  ]
+ },
+ "61003": {
+  "s": "STORY 10 · STEP 3 · THREE PARTS",
+  "b": "Expected error = <b>variance + bias² + noise</b>; the cross terms vanish.",
+  "f": [
+   [
+    61002,
+    "h̄ and h*"
+   ]
+  ],
+  "n": [
+   [
+    61004,
+    "two extremes"
+   ]
+  ]
+ },
+ "61004": {
+  "s": "STORY 10 · STEP 4 · WORKED",
+  "b": "A constant has only bias; a <b>lookup table</b> has only variance.",
+  "f": [
+   [
+    61003,
+    "the decomposition"
+   ]
+  ],
+  "n": [
+   [
+    61005,
+    "the trade-off curve"
+   ]
+  ]
+ },
+ "61005": {
+  "s": "STORY 10 · STEP 5 · THE U",
+  "b": "Complexity trades bias for variance; test error is <b>U-shaped</b>.",
+  "f": [
+   [
+    61004,
+    "extremes"
+   ],
+   [
+    60803,
+    "the bandwidth trade-off"
+   ]
+  ],
+  "n": [
+   [
+    61101,
+    "next: regularisation"
+   ]
+  ]
  }
 });
