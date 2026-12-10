@@ -1078,5 +1078,237 @@ window.STORY_DATA = Object.assign(window.STORY_DATA || {}, {
     "next: regularisation"
    ]
   ]
+ },
+ "61101": {
+  "s": "STORY 11 · STEP 1 · A FEE FOR SIZE",
+  "b": "Add a penalty: <b>R̂ + λΩ(θ)</b> trades a little bias for less variance.",
+  "f": [
+   [
+    61005,
+    "the U-curve"
+   ]
+  ],
+  "n": [
+   [
+    61102,
+    "L1 vs L2"
+   ]
+  ]
+ },
+ "61102": {
+  "s": "STORY 11 · STEP 2 · SHAPES",
+  "b": "A disc shrinks smoothly; a <b>diamond's corners</b> zero out coordinates.",
+  "f": [
+   [
+    61101,
+    "Reg-ERM"
+   ]
+  ],
+  "n": [
+   [
+    61103,
+    "ridge as MAP"
+   ]
+  ]
+ },
+ "61103": {
+  "s": "STORY 11 · STEP 3 · RIDGE = MAP",
+  "b": "A Gaussian prior on θ turns MAP into <b>ridge regression</b>.",
+  "f": [
+   [
+    61102,
+    "L2 geometry"
+   ],
+   [
+    60704,
+    "MAP"
+   ]
+  ],
+  "n": [
+   [
+    61104,
+    "the Laplace prior"
+   ]
+  ]
+ },
+ "61104": {
+  "s": "STORY 11 · STEP 4 · LASSO = MAP",
+  "b": "A <b>Laplace prior</b> gives the L1 penalty and sparse weights.",
+  "f": [
+   [
+    61103,
+    "ridge as MAP"
+   ]
+  ],
+  "n": [
+   [
+    61105,
+    "noise as a regulariser"
+   ]
+  ]
+ },
+ "61105": {
+  "s": "STORY 11 · STEP 5 · JITTER",
+  "b": "Training on <b>noisy inputs</b> is ridge in disguise.",
+  "f": [
+   [
+    61104,
+    "explicit penalties"
+   ]
+  ],
+  "n": [
+   [
+    61106,
+    "the optimiser regularises too"
+   ]
+  ]
+ },
+ "61106": {
+  "s": "STORY 11 · STEP 6 · STOP IN TIME",
+  "b": "Batch noise and <b>early stopping</b> regularise without a penalty term.",
+  "f": [
+   [
+    61105,
+    "noise injection"
+   ],
+   [
+    60905,
+    "gradient descent"
+   ]
+  ],
+  "n": [
+   [
+    61201,
+    "next: the widest margin"
+   ]
+  ]
+ },
+ "61201": {
+  "s": "STORY 12 · STEP 1 · MANY LINES",
+  "b": "Separable data admit <b>infinitely many</b> separating lines; which is best?",
+  "f": [
+   [
+    61106,
+    "regularisation"
+   ],
+   [
+    60903,
+    "linear classifiers"
+   ]
+  ],
+  "n": [
+   [
+    61202,
+    "the widest band"
+   ]
+  ]
+ },
+ "61202": {
+  "s": "STORY 12 · STEP 2 · MAX MARGIN",
+  "b": "Maximise the band 2/‖w‖: <b>min ½‖w‖²</b> s.t. yᵢ(wᵀxᵢ + b) ≥ 1.",
+  "f": [
+   [
+    61201,
+    "separability"
+   ]
+  ],
+  "n": [
+   [
+    61203,
+    "KKT"
+   ]
+  ]
+ },
+ "61203": {
+  "s": "STORY 12 · STEP 3 · SUPPORT VECTORS",
+  "b": "KKT: <b>w = Σ μᵢyᵢxᵢ</b>, with μᵢ > 0 only on the margin.",
+  "f": [
+   [
+    61202,
+    "the primal"
+   ]
+  ],
+  "n": [
+   [
+    61204,
+    "the dual"
+   ],
+   [
+    61205,
+    "the offset"
+   ]
+  ]
+ },
+ "61204": {
+  "s": "STORY 12 · STEP 4 · DUAL",
+  "b": "The dual sees the data only through <b>inner products</b> xᵢᵀxⱼ.",
+  "f": [
+   [
+    61203,
+    "w from multipliers"
+   ]
+  ],
+  "n": [
+   [
+    61205,
+    "recover b"
+   ],
+   [
+    61301,
+    "replace them by a kernel"
+   ]
+  ]
+ },
+ "61205": {
+  "s": "STORY 12 · STEP 5 · THE OFFSET",
+  "b": "Any support vector gives <b>b* = yₛ − w*ᵀxₛ</b>.",
+  "f": [
+   [
+    61204,
+    "the dual"
+   ]
+  ],
+  "n": [
+   [
+    61206,
+    "non-separable data"
+   ]
+  ]
+ },
+ "61206": {
+  "s": "STORY 12 · STEP 6 · SOFT MARGIN",
+  "b": "Allow <b>slack</b> ξᵢ at price C; the dual gains the box 0 ≤ μᵢ ≤ C.",
+  "f": [
+   [
+    61205,
+    "hard margin"
+   ]
+  ],
+  "n": [
+   [
+    61207,
+    "as a loss function"
+   ]
+  ]
+ },
+ "61207": {
+  "s": "STORY 12 · STEP 7 · HINGE",
+  "b": "SVM = linear ERM with the <b>hinge loss</b> and an L2 penalty.",
+  "f": [
+   [
+    61206,
+    "soft margin"
+   ],
+   [
+    61101,
+    "Reg-ERM"
+   ]
+  ],
+  "n": [
+   [
+    61301,
+    "next: kernels"
+   ]
+  ]
  }
 });
