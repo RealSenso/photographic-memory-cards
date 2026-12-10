@@ -11,6 +11,7 @@
   <script src="cards_stoma.js?v=20261113_gap1"></script>
   <script src="cards_ml.js?v=20261210_ml2"></script>
   <script src="cards_dsa.js?v=20261210_dsa4"></script>
+  <script src="cards_prnn.js?v=20261210_p4"></script>
   <script src="practice_cmo.js?v=20261029_cmo_complete"></script>
   <script src="practice_cmo_09_19.js?v=20261029_p2"></script>
   <script src="practice_cmo_endsem_09_16.js?v=20261029_e1"></script>
@@ -30,6 +31,7 @@
   <script src="story_dip.js?v=20261122_gap1"></script>
   <script src="story_ml.js?v=20261210_ml2"></script>
   <script src="story_dsa.js?v=20261210_dsa4"></script>
+  <script src="story_prnn.js?v=20261210_p4"></script>
   <script src="topic_importance.js?v=20261210_new3"></script>
   <script src="card_time.js?v=20261113_ct7"></script>
   <script src="play_lib.js?v=20261111_p1"></script>
@@ -799,11 +801,12 @@
     const masterCards = window.MASTER_CARDS_DATA || defaultDeck;
     const SUBJECTS = [
       { id: 'CMO', color: '#f4f4f4' },
-      { id: 'LAA', color: '#bdbdbd' },
-      { id: 'StoMA', color: '#8a8a8a' },
-      { id: 'DIP', color: '#5a5a5a' },
-      { id: 'ML', color: '#383838' },
-      { id: 'DSA', color: '#3d3d3d' }
+      { id: 'LAA', color: '#d2d2d2' },
+      { id: 'StoMA', color: '#b0b0b0' },
+      { id: 'DIP', color: '#919191' },
+      { id: 'ML', color: '#767676' },
+      { id: 'DSA', color: '#5e5e5e' },
+      { id: 'PRNN', color: '#4a4a4a' }
     ];
     const POS_KEY = 'plates_pos_v1';
 
@@ -1256,7 +1259,7 @@
             <h1 class="paper-title">${card.title}</h1>
             ${card.breakdown ? `${storyHtml(card)}<div class="lstack">${card.hint ? `<p class="cardhint"><b>HINT</b>${card.hint}</p>` : ''}
               ${card.statement && card.part !== 2 ? `<section class="sect st"><h2>${card.stmtKind || 'THEOREM'}</h2><p class="stmt">${card.statement}</p></section>` : ''}
-              ${['StoMA', 'DIP', 'ML', 'DSA'].includes(card.subject) ? '' : `<section class="sect m"><h2>THE MATH</h2><div class="mathbox">${card.math}</div></section>`}
+              ${['StoMA', 'DIP', 'ML', 'DSA', 'PRNN'].includes(card.subject) ? '' : `<section class="sect m"><h2>THE MATH</h2><div class="mathbox">${card.math}</div></section>`}
               <section class="sect b"><h2>THE BREAKDOWN</h2><div class="info">${card.breakdown.map(b => `<div class="pt"><p>${b}</p></div>`).join('')}</div></section></div>`
               : `<div class="info">${infoHtml(card)}</div>`}
           </div>
@@ -1285,7 +1288,7 @@
           ? pre + '$' + inMath(s) + '$' : m);
     }
     /* the everyday picture each subject is explained with */
-    const TRANSLATION = { CMO: 'AIRPLANE TRANSLATION', LAA: 'PHOTO-EDIT TRANSLATION', StoMA: 'F1 TRANSLATION', DIP: 'STREET-CAMERA TRANSLATION', ML: 'MANGO TRANSLATION', DSA: 'LIBRARY TRANSLATION' };
+    const TRANSLATION = { CMO: 'AIRPLANE TRANSLATION', LAA: 'PHOTO-EDIT TRANSLATION', StoMA: 'F1 TRANSLATION', DIP: 'STREET-CAMERA TRANSLATION', ML: 'MANGO TRANSLATION', DSA: 'LIBRARY TRANSLATION', PRNN: 'MANGO-STALL TRANSLATION' };
 
     /* motion: new cards slide in, and their diagram draws itself stroke by stroke */
     const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;

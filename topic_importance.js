@@ -742,6 +742,120 @@ window.TOPIC_IMPORTANCE = {
       pyqWeight: "Medium",
       reason: "No PYQs yet; tiered by centrality. P, NP, reductions, NP-hard vs NP-complete, decision versions of TSP, knapsack, SAT."
     }
+  },
+  // ==========================================
+  // PRNN (Pattern Recognition & Neural Networks) - 18 Topics
+  // Tiers from how central each topic is and how often the tutorials drill it (no PYQ set analysed).
+  // ==========================================
+  "PRNN": {
+    "01_Probabilistic_Framework_and_Distributions": {
+      tier: "yellow",
+      label: "Foundational",
+      pyqWeight: "Low",
+      reason: "Centrality + tutorial frequency: Setting the stage; tutorials drill it only as probability warm-ups (Tutorial 2)."
+    },
+    "02_Information_Entropy_KL_and_Maximum_Likelihood": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "Centrality + tutorial frequency: KL and MLE underpin every later estimator; MLE derivations recur in Tutorial 7."
+    },
+    "03_Loss_Risk_and_Empirical_Risk_Minimization": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "Centrality + tutorial frequency: ERM vs risk and the ERM = MLE link frame the whole course; few standalone problems."
+    },
+    "04_Bayes_Classifier_and_Decision_Theory": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "High",
+      reason: "Centrality + tutorial frequency: Core pillar: Bayes rule, its optimality proof and Gaussian/uniform worked problems (Tutorials 3, 10)."
+    },
+    "05_Minimax_Neyman_Pearson_and_ROC": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "Centrality + tutorial frequency: Minimax, Neyman–Pearson and ROC each get a full tutorial (4, 5, 6) but build on Bayes."
+    },
+    "06_Mixture_Models_Latent_Variables_and_EM": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "High",
+      reason: "Centrality + tutorial frequency: EM and the ELBO/monotonicity proof are central; GMM updates and k-means derived in Tutorial 8."
+    },
+    "07_Bayesian_Estimation_MAP_and_Conjugate_Priors": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "Centrality + tutorial frequency: MAP and conjugate priors drilled in Tutorials 9 and 10 (Gaussian mean, discrete-prior coin)."
+    },
+    "08_Nonparametric_Density_Estimation_Parzen_and_kNN": {
+      tier: "yellow",
+      label: "Foundational",
+      pyqWeight: "Low",
+      reason: "Centrality + tutorial frequency: Parzen/kNN covered in one lecture; no dedicated tutorial."
+    },
+    "09_Linear_Models_for_Regression_and_Classification": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "High",
+      reason: "Centrality + tutorial frequency: OLS normal equations (Tutorial 10), logistic/softmax and gradient descent recur throughout."
+    },
+    "10_Generalization_and_Bias_Variance_Tradeoff": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "Centrality + tutorial frequency: Bias–variance decomposition is a standard derivation; one lecture, cross terms left to tutorial."
+    },
+    "11_Regularization": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "Centrality + tutorial frequency: Ridge = MAP, L1 sparsity and noise injection; conceptual, moderately drilled."
+    },
+    "12_Support_Vector_Machines_Margin_and_Duality": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "High",
+      reason: "Centrality + tutorial frequency: SVM primal, KKT, dual and soft margin: long derivations central to the course."
+    },
+    "13_Kernel_Methods_and_Mercer_Theorem": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "Centrality + tutorial frequency: Kernel trick and Mercer extend the SVM dual; short but exam-friendly."
+    },
+    "14_Neural_Networks_MLP_and_Backpropagation": {
+      tier: "red",
+      label: "Extremely Imp",
+      pyqWeight: "High",
+      reason: "Centrality + tutorial frequency: MLP, universal approximation and backpropagation equations are core deep-learning material."
+    },
+    "15_Convolutional_Neural_Networks": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "Centrality + tutorial frequency: CNN output-size and parameter counts drilled in Tutorial 14."
+    },
+    "16_Recurrent_Networks_BPTT_GRU_and_LSTM": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "Centrality + tutorial frequency: RNN shapes, vanishing gradients and GRU/LSTM equations drilled in Tutorial 15."
+    },
+    "17_Attention_and_Transformers": {
+      tier: "orange",
+      label: "Medium",
+      pyqWeight: "Medium",
+      reason: "Centrality + tutorial frequency: Self-attention, multi-head attention and transformers; one lecture block, no tutorial."
+    },
+    "18_Optimizers_Transfer_Learning_and_Distillation": {
+      tier: "yellow",
+      label: "Foundational",
+      pyqWeight: "Low",
+      reason: "Centrality + tutorial frequency: Optimisers, transfer learning and distillation: end-of-course survey, little drilling."
+    }
   }
 };
 
