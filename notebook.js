@@ -8,6 +8,7 @@ var SUBJECT = 'ML';
 var masterCards = (window.MASTER_CARDS_DATA || []).filter(c => c.subject === SUBJECT);
 var deck = masterCards.slice(), idx = 0;
 const NOTES = window.NOTES_ML || {};
+const FIGS = window.FIGS_ML || {};
 const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const stripTags = s => String(s || '').replace(/<\/?[^>]+(>|$)/g, '');
@@ -139,7 +140,7 @@ topics.forEach(t => { t.first = pages.find(p => p.topic === t).pn; t.last = t.fi
 let cur = 0;
 
 /* text: escape, then **bold** */
-const txt = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+const txt = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/([A-Za-zθαγεσμ\u{1D400}-\u{1D7FF}])_\{?([A-Za-z0-9]{1,3})\}?/gu, '$1<sub>$2</sub>');
 const tex = (s, display) => { try { return window.katex ? katex.renderToString(s, { displayMode: display, throwOnError: false }) : esc(s); } catch (e) { return esc(s); } };
 const plainTitle = c => stripTags(c.title).split(/:\s/)[0];
 
@@ -151,7 +152,7 @@ function pageHtml(p) {
   return `${margin}${head}
     <h1 class="title"><span class="no">${p.no}</span>${txt(n.t)}</h1>
     <p class="for">${txt(n.for)}</p>
-    <div class="flow"><div class="sticker"><span class="lbl">Sticker</span><span class="draw">${txt(n.sticker)}</span></div>
+    <div class="flow"><div class="sticker${FIGS[p.id] ? '' : ' nofig'}" title="${esc(n.sticker)} (tap to see the writing underneath)" onclick="this.classList.toggle('peek')"><span class="lbl">Sticker</span><span class="draw">${txt(n.sticker)}</span>${FIGS[p.id] ? `<svg viewBox="0 0 260 180" role="img" aria-label="${esc(n.sticker)}">${FIGS[p.id]}</svg>` : ''}</div>
     <div class="idea">${n.idea.map(x => `<p>${txt(x)}</p>`).join('')}</div></div>
     <div class="box">${tex(n.box, true)}</div>
     <div class="where">${n.syms.map(([s, m]) => `<div><span class="s">${tex(s, false)}</span><span class="m">${txt(m)}</span></div>`).join('')}</div>

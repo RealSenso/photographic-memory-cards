@@ -200,3 +200,49 @@ body.hand .sticker { border-color: rgba(122,59,46,.4); background: linear-gradie
 .script { font-family: 'Petit Formal Script', cursive; font-size: 1.15em; }
 #hand-btn[aria-pressed="true"] { background: rgba(122,59,46,.1); }
 .page > * { flex-shrink: 0; }
+
+/* ---------- white paper, the three real highlighters, text on the 5 mm grid, see-through stickers ---------- */
+.page, body.hand .page { --hp: rgba(246, 205, 200, .75); --hl: rgba(214, 205, 240, .8); --hb: rgba(184, 208, 234, .75);
+  --hp-ink: #b0606a; --hl-ink: #6d5fa8; --hb-ink: #4c7aa8; background-color: #fff;
+  background-image: linear-gradient(rgba(120, 140, 170, .16) 1px, transparent 1px), linear-gradient(90deg, rgba(120, 140, 170, .16) 1px, transparent 1px);
+  background-size: var(--g) var(--g), var(--g) var(--g); }
+body.hand .page { --ink: #2b2420; --ink-2: #4a3f38; }
+/* every line of writing sits in one grid row */
+.page .idea, .page .for, .page .ex .q, .page .steps, .page .ans, .page .wrong, .page .sum p, .page .where .m, body.hand .page .idea, body.hand .page .for, body.hand .page .ex .q, body.hand .page .steps, body.hand .page .ans, body.hand .page .wrong, body.hand .page .sum p, body.hand .page .where .m { line-height: var(--g); }
+body.hand .page .idea, body.hand .page .for, body.hand .page .ex .q, body.hand .page .steps, body.hand .page .ans, body.hand .page .wrong, body.hand .page .sum p, body.hand .page .where .m, body.hand .todo-msg { font-size: calc(var(--g) * .98); }
+body.hand .page .title { font-size: calc(var(--g) * 1.3); line-height: calc(var(--g) * 2); }
+/* highlighters: lavender for key terms, pink for the pitfall, blue for the summary and the box */
+.page .idea b, .page .steps b, body.hand .page .idea b, body.hand .page .steps b { border: 0; background: linear-gradient(transparent 38%, var(--hl) 38%, var(--hl) 92%, transparent 92%); padding: 0 1px; }
+.page .title .no, body.hand .page .title .no { color: var(--hl-ink); border: 0; background: linear-gradient(transparent 50%, var(--hb) 50%, var(--hb) 92%, transparent 92%); }
+.page .wrong, body.hand .page .wrong { border-left: 0; background: var(--hp); border-radius: 2px 6px 3px 7px; }
+.page .wrong .lbl, body.hand .page .wrong .lbl { color: var(--hp-ink); }
+.page .sum p, body.hand .page .sum p { background: linear-gradient(transparent 38%, var(--hb) 38%, var(--hb) 92%, transparent 92%); }
+.page .box, body.hand .page .box { background: #fff; box-shadow: 3px 3px 0 var(--hl); }
+.page .ans::before { color: var(--hb-ink); }
+.page .steps li::marker, body.hand .page .steps li::marker, .page .margin b, body.hand .page .margin b, .page .lbl, body.hand .page .lbl { color: var(--hl-ink); }
+.page::before, body.hand .page::before { background: rgba(214, 130, 140, .45); }
+/* the sticker is transparent film: it sits over the text, which shows through underneath */
+.page .flow { position: relative; min-height: calc(var(--g) * 9); }
+.page .sticker, body.hand .page .sticker { float: none; position: absolute; top: 0; right: calc(var(--g) * -1); width: calc(var(--g) * 13); height: calc(var(--g) * 9); margin: 0; padding: 0; z-index: 2;
+  border: 1px solid rgba(120, 140, 170, .35); border-radius: calc(var(--g) * .4); background: rgba(255, 255, 255, .5); backdrop-filter: none;
+  box-shadow: 0 1px 6px rgba(60, 70, 90, .12); transform: rotate(1.2deg); transition: opacity .25s, transform .25s; cursor: pointer; }
+.page .sticker:hover, .page .sticker.peek { opacity: .18; }
+.page .sticker svg { display: block; width: 100%; height: 100%; color: var(--ink); }
+.page .sticker .lbl, .page .sticker .draw { display: none; }
+.page .sticker.nofig .draw { display: block; padding: calc(var(--g) * .4); }
+.page .sticker.nofig .lbl { display: block; padding: calc(var(--g) * .3) calc(var(--g) * .4) 0; }
+.sticker svg .ink { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sticker svg .thin { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; opacity: .7; }
+.sticker svg .dash { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-dasharray: 4 4; stroke-linecap: round; }
+.sticker svg .hp { fill: rgba(240, 180, 175, .75); stroke: none; } .sticker svg .hl { fill: rgba(196, 184, 236, .8); stroke: none; } .sticker svg .hb { fill: rgba(160, 192, 228, .75); stroke: none; }
+.sticker svg .shp { fill: none; stroke: rgba(236, 160, 156, .9); stroke-width: 7; stroke-linecap: round; } .sticker svg .shl { fill: none; stroke: rgba(184, 170, 232, .9); stroke-width: 7; stroke-linecap: round; } .sticker svg .shb { fill: none; stroke: rgba(150, 186, 226, .9); stroke-width: 7; stroke-linecap: round; }
+.sticker svg .dot { fill: currentColor; stroke: none; }
+.sticker svg text { font-family: 'Dancing Script', var(--serif); font-size: 15px; fill: currentColor; stroke: none; }
+.sticker svg text.m { font-family: KaTeX_Math, 'Times New Roman', serif; font-style: italic; font-size: 14px; }
+@media (max-width: 640px) { .page .sticker, body.hand .page .sticker { position: relative; right: 0; width: 100%; height: auto; aspect-ratio: 13 / 9; transform: none; margin-bottom: 24px; } .page .flow { min-height: 0; } }
+@media print { .page .sticker { box-shadow: none; background: transparent; border-style: dashed; } }
+/* sticker readability: larger film, heavier ink, frosted enough for the drawing to read over the text */
+.page .flow { min-height: calc(var(--g) * 11); }
+.page .sticker, body.hand .page .sticker { width: calc(var(--g) * 16); height: calc(var(--g) * 11.1); background: rgba(255, 255, 255, .72); }
+.sticker svg .ink { stroke-width: 2.1; } .sticker svg .thin { stroke-width: 1.4; } .sticker svg .dash { stroke-width: 1.7; }
+.sticker svg text { font-size: 16px; font-weight: 600; }
