@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notebook · Plates</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <link rel="stylesheet" href="notebook.css?v=20261214_nb1">
+  <script src="cards_ml.js?v=20261210_ml2"></script>
+  <script src="story_ml.js?v=20261210_ml2"></script>
+  <script src="topic_importance.js?v=20261210_new3"></script>
+  <script>var masterCards = (window.MASTER_CARDS_DATA || []).filter(c => c.subject === (new URLSearchParams(location.search).get('s') || 'ML'));</script>
+  <script src="card_time.js?v=20261113_ct7"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <script defer src="notebook.js?v=20261214_nb1"></script>
+</head>
+<body>
+<div class="scrim" id="scrim" onclick="toggleRail(false)"></div>
+<aside class="rail" id="rail" aria-label="Subjects and topics">
+  <div class="brand"><div class="logo">P</div><div>Plates<small>notebook</small></div></div>
+  <div class="label">Subjects</div>
+  <div class="subjects" id="subjects"></div>
+  <div class="prog" id="prog"></div>
+  <div class="label">Topics</div>
+  <ul class="toc" id="toc"></ul>
+</aside>
+<header class="top">
+  <button class="pill menu" onclick="toggleRail(true)" aria-label="Open contents">☰</button>
+  <div class="crumb" id="crumb"></div>
+  <span id="timer"></span>
+  <button class="pill" id="sync-btn" onclick="openSync()">Sync</button>
+  <a class="pill hide-sm" href="index.html" title="Open the card deck">Cards</a>
+  <button class="pill hide-sm" onclick="typesetAll();setTimeout(()=>print(),200)" title="Print every topic, each starting on a new page">Print all</button>
+  <div class="readbar" id="readbar"></div>
+</header>
+<main>
+  <article class="doc" id="doc">
+    <div class="cover">
+      <h1 id="cover-title">Notebook</h1>
+      <p>Notes to show how the ideas connect and to find details again, not to memorise everything. Each topic runs: where it sits, the framework, where to look things up, my own connection, a worked example, and what I still cannot do.</p>
+      <p class="note-sm">Marks and the card timer are the same as on the cards and sync through the same Gist. Keys: T timer · D understood · P physical card · Esc close.</p>
+    </div>
+  </article>
+</main>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

@@ -510,6 +510,7 @@
     .burst { position: fixed; z-index: 70; pointer-events: none; border: 2px solid; border-radius: 999px; animation: burstRing .6s ease-out both; }
 
     /* ---------- print: the whole topic, one card per page ---------- */
+    #nb-link { text-decoration: none; } #nb-link[hidden] { display: none; }
     @media print {
       html, body { background: #fff !important; }
       .app, .main, .stage { display: block !important; height: auto !important; overflow: visible !important; }
@@ -552,6 +553,7 @@
         <div class="results" id="search-results" hidden></div>
       </div>
       <button class="btn" id="sync-btn" onclick="openSync()">Sync</button>
+      <a class="btn" id="nb-link" href="notebook.html?s=ML" hidden title="Read this topic as a notebook">Notebook</a>
       <button class="btn" onclick="printDeck()" aria-label="Print this topic">Print</button>
       <button class="btn primary" onclick="openAddModal()">+ Add card</button>
       <div class="plines" id="progress-line" aria-label="Reading progress"></div>
@@ -1128,6 +1130,8 @@
       const impPill = imp ? `<span class="imp-dot imp-${imp.tier}" title="${imp.label}: ${esc(imp.reason)}" style="margin-left:5px;display:inline-block;vertical-align:middle"></span>` : '';
       document.getElementById('crumb').innerHTML = `<span>${currentSubject}</span><span aria-hidden="true">/</span>
         <span class="t">${t ? esc(t.title) : '—'}${impPill}</span>${card ? `<span aria-hidden="true">/</span><b>${isPractice(card) ? 'Practice' : 'Card'} ${esc(card.cardNumber)}</b>` : ''}`;
+      const nb = document.getElementById('nb-link');   /* subjects with a notebook view (notebook.html) */
+      if (nb) { nb.hidden = currentSubject !== 'ML'; nb.href = 'notebook.html?s=' + currentSubject + (card && !isPractice(card) ? '#c' + card.id : currentTopic ? '#' + currentTopic : ''); }
       document.title = card ? `${isPractice(card) ? 'Practice ' + card.cardNumber : stripTags(card.title)} · Plates` : 'Plates · Photographic Memory Cards';
     }
 
