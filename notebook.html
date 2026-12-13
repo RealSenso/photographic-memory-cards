@@ -3,46 +3,39 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Notebook · Plates</title>
+  <title>ML notebook · Plates</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <link rel="stylesheet" href="notebook.css?v=20261214_nb1">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petit+Formal+Script&family=Dancing+Script:wght@400;600&display=swap">
+  <link rel="stylesheet" href="notebook.css?v=20261214_nb6">
   <script src="cards_ml.js?v=20261210_ml2"></script>
-  <script src="story_ml.js?v=20261210_ml2"></script>
-  <script src="topic_importance.js?v=20261210_new3"></script>
-  <script>var masterCards = (window.MASTER_CARDS_DATA || []).filter(c => c.subject === (new URLSearchParams(location.search).get('s') || 'ML'));</script>
+  <script src="notes_ml_a.js?v=20261214_a1"></script>
+  <script src="notes_ml_b.js?v=20261214_b1"></script>
+  <script src="notes_ml_c.js?v=20261214_c1"></script>
+  <script>var masterCards = (window.MASTER_CARDS_DATA || []).filter(c => c.subject === 'ML');</script>
   <script src="card_time.js?v=20261113_ct7"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
-  <script defer src="notebook.js?v=20261214_nb1"></script>
+  <script defer src="notebook.js?v=20261214_nb6"></script>
 </head>
 <body>
-<div class="scrim" id="scrim" onclick="toggleRail(false)"></div>
-<aside class="rail" id="rail" aria-label="Subjects and topics">
-  <div class="brand"><div class="logo">P</div><div>Plates<small>notebook</small></div></div>
-  <div class="label">Subjects</div>
-  <div class="subjects" id="subjects"></div>
-  <div class="prog" id="prog"></div>
-  <div class="label">Topics</div>
-  <ul class="toc" id="toc"></ul>
-</aside>
-<header class="top">
-  <button class="pill menu" onclick="toggleRail(true)" aria-label="Open contents">☰</button>
-  <div class="crumb" id="crumb"></div>
+<div class="scrim" id="scrim" onclick="drawer(false)"></div>
+<aside class="drawer" id="drawer" aria-label="Contents"></aside>
+<div class="desk" id="desk">
+  <div class="sheet-wrap">
+    <article class="page" id="page" aria-live="polite"></article>
+    <div id="sheets"></div>
+  </div>
+</div>
+<nav class="bar" aria-label="Notebook controls">
+  <button class="ib" onclick="drawer(true)" aria-label="Contents (C)" title="Contents: pages per topic (C)">☰</button>
+  <button class="ib" id="prev" onclick="go(-1)" aria-label="Previous page (←)">←</button>
+  <span class="where-am-i" id="pos"></span>
+  <button class="ib" id="next" onclick="go(1)" aria-label="Next page (→)">→</button>
+  <span class="sep"></span>
+  <button class="ib u" id="mk-u" onclick="mark('u')" title="Mark this page understood (D)"></button>
+  <button class="ib p" id="mk-p" onclick="mark('p')"></button>
+  <button class="ib" id="hand-btn" onclick="toggleHand()" title="Switch between handwriting and print (H)">Aa</button>
   <span id="timer"></span>
-  <button class="pill" id="sync-btn" onclick="openSync()">Sync</button>
-  <a class="pill hide-sm" href="index.html" title="Open the card deck">Cards</a>
-  <button class="pill hide-sm" onclick="typesetAll();setTimeout(()=>print(),200)" title="Print every topic, each starting on a new page">Print all</button>
-  <div class="readbar" id="readbar"></div>
-</header>
-<main>
-  <article class="doc" id="doc">
-    <div class="cover">
-      <h1 id="cover-title">Notebook</h1>
-      <p>Notes to show how the ideas connect and to find details again, not to memorise everything. Each topic runs: where it sits, the framework, where to look things up, my own connection, a worked example, and what I still cannot do.</p>
-      <p class="note-sm">Marks and the card timer are the same as on the cards and sync through the same Gist. Keys: T timer · D understood · P physical card · Esc close.</p>
-    </div>
-  </article>
-</main>
-<div class="toast" id="toast" role="status"></div>
+</nav>
 </body>
 </html>
