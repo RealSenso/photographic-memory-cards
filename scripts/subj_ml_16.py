@@ -136,7 +136,7 @@ CARDS = {
   stmt=st("AdaBoost step size and update.", [
       "Line search $\\alpha=\\operatorname{argmin}_\\alpha\\sum_ie^{-y_i(H(\\mathbf x_i)+\\alpha h(\\mathbf x_i))}$ has the closed form $\\alpha=\\frac12\\ln\\frac{1-\\epsilon}{\\epsilon}$.",
       "Weight update: $w_i\\leftarrow w_i\\,\\dfrac{e^{-\\alpha h(\\mathbf x_i)y_i}}{2\\sqrt{\\epsilon(1-\\epsilon)}}$;",
-      "> correct points are multiplied by $\\sqrt{\\epsilon/(1-\\epsilon)}$, wrong ones by $\\sqrt{(1-\\epsilon)/\\epsilon}$, and the weights still sum to 1.",
+      "> before normalising, correct points are multiplied by $e^{-\\alpha}=\\sqrt{\\epsilon/(1-\\epsilon)}$ and wrong ones by $e^{\\alpha}=\\sqrt{(1-\\epsilon)/\\epsilon}$; after dividing by $2\\sqrt{\\epsilon(1-\\epsilon)}$ the net factors are $\\frac1{2(1-\\epsilon)}$ and $\\frac1{2\\epsilon}$, and the weights sum to 1.",
       "After the update, $h$ has weighted error exactly $\\frac12$, so the next learner must differ from it."], "CS 4780 lecture 19"),
   hint="How loud should a rule of thumb's vote be, given its weighted error?",
   bd=["<strong>$\\frac12\\ln\\frac{1-\\epsilon}{\\epsilon}$ = vote.</strong> 0 at $\\epsilon=\\frac12$, large for small $\\epsilon$.",
@@ -145,7 +145,7 @@ CARDS = {
   conn="<strong>Louder for better rules.</strong> A rule that is right on 90% of the weighted mangoes gets a strong vote; one barely above 50% gets almost none. Then the mangoes it got right are down-weighted just enough that it looks like a coin flip, forcing the next rule to be new.",
   cap="The vote α = ½ ln((1 − ε)/ε) against the weighted error ε: large for accurate stumps, zero at ε = ½. Weights are then updated by e^(−αh(xᵢ)yᵢ) and normalised by 2√(ε(1 − ε)).",
   core=["<strong>Closed-form line search</strong> for exponential loss.",
-        "<strong>Multiplicative weights:</strong> wrong ×$\\sqrt{(1-\\epsilon)/\\epsilon}$, right ×$\\sqrt{\\epsilon/(1-\\epsilon)}$.",
+        "<strong>Multiplicative weights:</strong> after normalising, wrong ×$\\frac1{2\\epsilon}$, right ×$\\frac1{2(1-\\epsilon)}$ (before it, ×$\\sqrt{(1-\\epsilon)/\\epsilon}$ and ×$\\sqrt{\\epsilon/(1-\\epsilon)}$).",
         "<strong>No hyperparameter</strong> for the step size."],
   math="$$\\alpha=\\frac12\\ln\\frac{1-\\epsilon}{\\epsilon},\\qquad w_i\\leftarrow\\frac{w_i\\,e^{-\\alpha h(\\mathbf x_i)y_i}}{2\\sqrt{\\epsilon(1-\\epsilon)}}$$",
   trap="The normaliser is $2\\sqrt{\\epsilon(1-\\epsilon)}$, not $\\epsilon(1-\\epsilon)$; without it the weights would not sum to 1."),

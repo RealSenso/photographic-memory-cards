@@ -250,13 +250,23 @@ function pageFromHash() {
 /* handwriting (default) or print type, remembered on this device */
 function applyHand() { let on = true; try { on = localStorage.getItem('plates_nb_hand_v1') !== '0'; } catch (e) {} document.body.classList.toggle('hand', on); const b = document.getElementById('hand-btn'); if (b) { b.setAttribute('aria-pressed', on); b.innerHTML = on ? '<span class="script">Aa</span>' : 'Aa'; } }
 function toggleHand() { const on = !document.body.classList.contains('hand'); try { localStorage.setItem('plates_nb_hand_v1', on ? '1' : '0'); } catch (e) {} applyHand(); }
+/* never leave a blank sheet: say what failed on the page itself */
+function bootError(msg) {
+  const el = document.getElementById('page'); if (!el) return;
+  el.className = 'page todo';
+  el.innerHTML = `<div class="todo-msg"><b>The notebook could not open this page.</b><br>${esc(msg)}<br>Reload the page; if it stays blank, send this message.</div>`;
+}
+window.addEventListener('error', e => { const el = document.getElementById('page'); if (el && !el.textContent.trim()) bootError(e.message || 'Script error'); });
 function boot() {
   applyHand();
-  if (window.CardTime) document.getElementById('timer').innerHTML = CardTime.barHtml(pages[0].card);
-  let i = pageFromHash();
+  if (!pages.length) { bootError('The ML card data (cards_ml.js) did not load.'); return; }
+  try { if (window.CardTime) document.getElementById('timer').innerHTML = CardTime.barHtml(pages[0].card); } catch (e) { console.error(e); }
+  let i = -1;
+  try { i = pageFromHash(); } catch (e) {}
   if (i < 0) { try { const pos = JSON.parse(localStorage.getItem('plates_nb_pos_v2') || 'null'); if (pos) i = pages.findIndex(p => p.id === pos.id); } catch (e) {} }
-  show(Math.max(0, i), 0);
-  setSync(syncState);
+  try { show(Math.max(0, i), 0); }
+  catch (e) { console.error(e); try { localStorage.removeItem('plates_nb_pos_v2'); show(0, 0); } catch (e2) { bootError(e2 && e2.message || String(e2)); } }
+  try { setSync(syncState); } catch (e) { console.error(e); }
   window.addEventListener('hashchange', () => { const j = pageFromHash(); if (j >= 0 && j !== cur) show(j, j > cur ? 1 : -1); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { drawer(false); closeSync(); return; }
@@ -277,7 +287,7 @@ function boot() {
     if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
     if (Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) go(dx < 0 ? 1 : -1);
   }, { passive: true });
-  syncNow();
+  try { syncNow(); } catch (e) { console.error(e); }
 }
 document.addEventListener('DOMContentLoaded', boot);
 
