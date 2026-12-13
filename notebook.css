@@ -179,7 +179,7 @@ body.hand .page { background-color: #fcf6e6; color: var(--ink);
   background-size: var(--g) var(--g), var(--g) var(--g), 100% 100%; }
 body.hand .page::before { background: rgba(170, 80, 70, .45); }
 body.hand .idea, body.hand .for, body.hand .ex .q, body.hand .steps, body.hand .ans, body.hand .wrong, body.hand .sum p, body.hand .where .m, body.hand .sticker .draw, body.hand .todo-msg {
-  font-family: 'Dancing Script', var(--serif); font-size: 1.2em; letter-spacing: .1px; line-height: calc(var(--g) * 1.3); }
+  font-family: 'Dancing Script', var(--serif); font-size: 1.17em; letter-spacing: .1px; line-height: calc(var(--g) * 1.18); }
 body.hand .for { font-style: normal; color: var(--ink-2); }
 body.hand .sticker .draw { font-size: 1.05em; line-height: calc(var(--g) * .85); }
 body.hand .title, body.hand .pghead, body.hand .margin, body.hand .lbl { font-family: 'Petit Formal Script', var(--serif); text-transform: none; letter-spacing: 0; font-weight: 400; }
@@ -199,3 +199,4 @@ body.hand .sum p { background: linear-gradient(transparent 60%, rgba(180,232,208
 body.hand .sticker { border-color: rgba(122,59,46,.4); background: linear-gradient(135deg, rgba(255,252,240,.6), rgba(214,200,248,.16)); }
 .script { font-family: 'Petit Formal Script', cursive; font-size: 1.15em; }
 #hand-btn[aria-pressed="true"] { background: rgba(122,59,46,.1); }
+.page > * { flex-shrink: 0; }
