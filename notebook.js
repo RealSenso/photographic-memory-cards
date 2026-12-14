@@ -8,7 +8,7 @@ var SUBJECT = 'ML';
 var masterCards = (window.MASTER_CARDS_DATA || []).filter(c => c.subject === SUBJECT);
 var deck = masterCards.slice(), idx = 0;
 const NOTES = window.NOTES_ML || {};
-const FIGS = window.FIGS_ML || {};
+const FIGS = window.FIGS_ML || {}, CARD_FIGS = window.FIGS_ML_CARD || {};
 const REDUCED = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const stripTags = s => String(s || '').replace(/<\/?[^>]+(>|$)/g, '');
@@ -152,12 +152,10 @@ function pageHtml(p) {
   return `${margin}${head}
     <h1 class="title"><span class="no">${p.no}</span>${txt(n.t)}</h1>
     <p class="for">${txt(n.for)}</p>
-    <div class="flow"><div class="sticker${FIGS[p.id] ? '' : ' nofig'}" title="${esc(n.sticker)} (tap to see the writing underneath)" onclick="this.classList.toggle('peek')"><span class="lbl">Sticker</span><span class="draw">${txt(n.sticker)}</span>${FIGS[p.id] ? `<svg viewBox="0 0 260 180" role="img" aria-label="${esc(n.sticker)}">${FIGS[p.id]}</svg>` : ''}</div>
+    <div class="flow"><div class="sticker${CARD_FIGS[p.id] ? ' cardfig' : FIGS[p.id] ? '' : ' nofig'}" title="${esc(n.sticker)} (tap to see the writing underneath)" onclick="this.classList.toggle('peek')"><span class="lbl">Sticker</span><span class="draw">${txt(n.sticker)}</span>${CARD_FIGS[p.id] ? CARD_FIGS[p.id].replace('<svg ', `<svg aria-label="${esc(n.sticker)}" `) : FIGS[p.id] ? `<svg viewBox="0 0 260 180" role="img" aria-label="${esc(n.sticker)}">${FIGS[p.id]}</svg>` : ''}</div>
     <div class="idea">${n.idea.map(x => `<p>${txt(x)}</p>`).join('')}</div></div>
     <div class="box">${tex(n.box, true)}</div>
     <div class="where">${n.syms.map(([s, m]) => `<div><span class="s">${tex(s, false)}</span><span class="m">${txt(m)}</span></div>`).join('')}</div>
-    <div class="ex"><span class="lbl">Worked example</span><p class="q">${txt(n.ex)}</p><ol class="steps">${n.steps.map(s => `<li>${txt(s)}</li>`).join('')}</ol></div>
-    <p class="ans">${txt(n.ans)}</p>
     <p class="wrong"><span class="lbl">⚠ Where it goes wrong</span>${txt(n.wrong)}</p>
     <div class="sum"><span class="lbl">In two lines</span>${n.sum.map(s => `<p>${txt(s)}</p>`).join('<br>')}</div>`;
 }
