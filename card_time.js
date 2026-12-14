@@ -142,7 +142,17 @@
   }
   function barHtml(card) {
     const k = keyOf(card);
-    return `<span class="ctime-wrap"><button class="ctime-btn ${run.on ? 'on' : ''}" id="ctime-btn" onclick="CardTime.toggle()" aria-label="${run.on ? 'Pause' : 'Start'} card timer" title="Play / pause the card timer (T)">${run.on ? '❚❚' : '▶'}</button><span class="ctime" id="ctime" title="Time this card has been open with the timer playing">${fmtClock(k ? total(data.c, k) : 0)}</span></span>`;
+    return `<span class="ctime-wrap"><button class="ctime-btn ${run.on ? 'on' : ''}" id="ctime-btn" onclick="CardTime.toggle()" aria-label="${run.on ? 'Pause' : 'Start'} card timer" title="Play / pause the card timer (T)">${run.on ? '❚❚' : '▶'}</button><span class="ctime" id="ctime" onclick="CardTime.resetCard()" style="cursor:pointer" title="Time this card has been open with the timer playing (click to reset)">${fmtClock(k ? total(data.c, k) : 0)}</span></span>`;
+  }
+  /* Reset the card on screen to 0:00 on this device (for a timer left playing by accident). It lowers only this device's own count,
+     so it sticks as long as the larger number has not been synced yet; time other devices added stays. */
+  function resetCard() {
+    tick(); if (!curKey) return false;
+    const mine = data.c[data.dev], had = mine[curKey] || 0;
+    if (!had) return false;
+    if (!root.confirm('Reset the time on this card (' + fmtClock(total(data.c, curKey)) + ') to 0:00?')) return false;
+    delete mine[curKey]; recent = recent.filter(e => e.k !== curKey); dirty = true; persist(); paint();
+    return true;
   }
   const subjHtml = sub => { const v = subjectTotal(sub); return `<span class="stime" data-s="${sub}" title="Total card time in ${sub}">${v ? fmtShort(v) : ''}</span>`; };
 
@@ -177,5 +187,5 @@
   document.addEventListener('visibilitychange', () => { tick(); persist(); });
   window.addEventListener('pagehide', () => { tick(); persist(); });
 
-  root.CardTime = Object.assign({ toggle, command, tick, barHtml, subjHtml, syncMerge, _data: () => data, _run: () => run }, api);
+  root.CardTime = Object.assign({ toggle, command, tick, resetCard, barHtml, subjHtml, syncMerge, _data: () => data, _run: () => run }, api);
 })(typeof window !== 'undefined' ? window : globalThis);
